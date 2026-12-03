@@ -235,6 +235,14 @@ Setelah mengedit file, pilih salah satu cara:
 
 GitHub Pages memperbarui web sekitar 1–2 menit setelah unggahan.
 
+Repo ini sekarang ada di akun **7PMP** (sebelumnya `syahladfa`). Anggota tim yang masih punya salinan lama perlu mengganti alamat remote sekali saja:
+
+```bash
+git remote set-url origin https://github.com/7PMP/SmartEmailing.git
+```
+
+Sebelum mengunggah perubahan besar, jalankan tesnya (butuh Node 22+ dan Google Chrome): `python3 -m http.server 5179` di folder ini, lalu `node tools/tes-revisi.mjs` dan `node tools/tes-versi.mjs`.
+
 <details>
 <summary><b>Struktur folder</b></summary>
 
@@ -253,6 +261,7 @@ SmartEmailing_Tim7/
 ├── tools/autosync.py   ← unggah otomatis setiap file disimpan
 ├── tools/bekukan-versi.sh ← bekukan versi ke versi/<slug>/ (lihat docs/VERSI.md)
 ├── tools/tes-versi.mjs ← tes fitur versi produk
+├── tools/tes-revisi.mjs ← tes revisi ahli media dan regresi semua halaman (61 tes)
 ├── versi/<slug>/       ← salinan beku tiap tahap pengumpulan (jangan diedit)
 ├── Update ke GitHub.command / Sinkron Otomatis.command ← klik dua kali di Finder
 ├── CHECKLIST_AUDIT_INTERNAL.md
