@@ -519,7 +519,7 @@ code, .code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size:
 /* Bagian */
 .cc-wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: .9rem; align-items: center; }
 .cc-diagram { background: var(--card); border-radius: var(--r-sm); padding: .6rem; display: grid; justify-items: center; gap: .5rem; border: 1px solid var(--line); }
-.cc-diagram svg { width: 100%; }
+.cc-diagram > svg { width: 100%; } /* hanya diagram; ikon di tombol Putar animasi tetap ukuran ikon */
 .ln { fill: none; stroke: var(--sand); stroke-width: 3; stroke-dasharray: 6 8; }
 .node circle { fill: var(--maroon); }
 .node rect { fill: #fff; stroke: var(--maroon); stroke-width: 2; }
@@ -1733,6 +1733,7 @@ body.focus-mode { --sbw: 0px; }
 .sb-nav a.active .sb-count { background: rgba(92, 21, 34, .1); color: var(--maroon); }
 .sb .tbadge { margin-left: auto; }
 .sb-grp { border-top: 1px solid rgba(251, 245, 236, .08); padding-top: .3rem; margin-top: .3rem; }
+.sb-nav > .sb-grp:first-child { border-top: 0; padding-top: 0; margin-top: 0; border-bottom: 1px solid rgba(251, 245, 236, .08); padding-bottom: .3rem; margin-bottom: .3rem; }
 .sb-gh { color: rgba(251, 245, 236, .62); }
 .sb-grp.has-active .sb-gh, .sb-grp.open .sb-gh { color: rgba(251, 245, 236, .9); }
 .sb-chev { margin-left: auto; display: grid; transition: transform .3s var(--ease); }
@@ -2103,6 +2104,8 @@ body.focus-mode .evx-nav { display: none; }
   .rute { height: 230px; }
   .pos-l small { display: none; }
   .pos-l b { font-size: .75rem; white-space: normal; max-width: 4.6rem; }
+  /* label level tidak tertimpa garis rute di layar sempit */
+  .pos-l { position: relative; z-index: 1; } .pos-l b { background: rgba(59, 17, 25, .82); padding: .05rem .3rem; border-radius: var(--r-xs); }
   .perangko { width: 2.4rem; height: 2.8rem; }
 }
 @media (prefers-reduced-motion: reduce) { .rute-fg, .pesawat, .exm-seg i.cur, .cp-step, .exm-rules li { animation: none; } }
@@ -2569,6 +2572,33 @@ body.beku .unlock { bottom: calc(24px + var(--ver-h)); }
 body.beku .hint { bottom: calc(20px + var(--ver-h)); }
 @media print { .ver-strip { display: none; } }
 
+/* ===================== REVISI AHLI MEDIA: ULASAN MATERI ===================== */
+.gc-ctas { display: flex; flex-wrap: wrap; gap: .5rem; }
+.gc-body .gc-ctas .gbtn { justify-self: auto; }
+.ul-box { width: min(480px, 100%); max-height: calc(100dvh - 2rem); overflow-y: auto; }
+.ul-form { width: 100%; display: grid; gap: .35rem; text-align: left; margin-top: .3rem; }
+.ul-form label { font-weight: 700; font-size: .88rem; color: var(--maroon-2); }
+.ul-form textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: .92rem; padding: .6rem .7rem; border: 1.5px solid var(--line); border-radius: var(--r-sm); background: var(--paper); color: var(--ink); resize: vertical; }
+.ul-form textarea:focus-visible { outline: 3px solid var(--gold-s); border-color: var(--maroon); }
+.ul-msg { color: var(--muted); font-size: .8rem; }
+.ul-form .row-btns { justify-content: flex-end; }
+.ul-list { list-style: none; margin: .6rem 0 0; padding: 0; width: 100%; display: grid; gap: .5rem; text-align: left; }
+.ul-item { padding: .6rem .75rem; border-radius: var(--r-sm); background: var(--paper); border: 1px solid var(--line); }
+.ul-item p { margin: .25rem 0 0; font-size: .88rem; color: var(--ink); }
+.ul-item.contoh { background: transparent; border-style: dashed; }
+.ul-item.contoh b { color: var(--muted); font-weight: 600; }
+.ul-meta { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.ul-meta b { font-size: .86rem; }
+.ul-meta small { color: var(--muted); font-size: .78rem; }
+.ul-del { margin-left: auto; background: none; border: 0; padding: .25rem .4rem; min-height: 24px; font: inherit; font-size: .78rem; color: var(--bad); cursor: pointer; border-radius: var(--r-xs); }
+.ul-del:hover { background: var(--bad-bg); }
+
+/* ===================== REVISI AHLI MEDIA: PROGRES ===================== */
+/* "Asal XP" yang masih terlipat tidak ikut memanjang setinggi kartu sebelahnya (sebelumnya jadi kotak kosong besar) */
+.pg-grid > .xp-fold:not([open]) { align-self: start; }
+/* aktivitas di bagian materi terkunci sampai kartu materi dibaca */
+.act-lock { margin: 0; }
+
 </style>
 </head>
 <body>
@@ -2581,11 +2611,6 @@ body.beku .hint { bottom: calc(20px + var(--ver-h)); }
       <button type="button" class="sb-mini" id="sideMini" aria-label="Ciutkan menu" data-tip="Ciutkan menu"><span class="t-ic" data-ic="panel"></span></button>
     </div>
     <nav class="sb-nav" id="navLinks" aria-label="Navigasi utama">
-      <a href="#/" data-nav="home" data-tip="Beranda"><span class="t-ic" style="--tc:#e8743b" data-px="home"></span><span class="t-l">Beranda</span></a>
-      <a href="#/materi" data-nav="katalog" data-tip="Katalog"><span class="t-ic" style="--tc:#8a5cc7" data-px="katalog"></span><span class="t-l">Katalog</span></a>
-      <a href="#/bagian/pengantar" data-nav="materi" data-tip="Materi" id="navMateri"><span class="t-ic" style="--tc:#3e7bd6" data-px="materi"></span><span class="t-l">Materi</span><span class="sb-count" id="badgeMat"></span></a>
-      <a href="#/latihan" data-nav="latihan" data-tip="Latihan"><span class="t-ic" style="--tc:#2f9e6e" data-px="latihan"></span><span class="t-l">Latihan</span><span class="tbadge" id="badgeLat"></span></a>
-      <a href="#/bagian/awal-evaluasi" data-nav="evaluasi" data-tip="Evaluasi"><span class="t-ic" style="--tc:#a0662e" data-px="evaluasi"></span><span class="t-l">Evaluasi</span><span class="tbadge" id="badgeEv"></span></a>
       <div class="sb-grp" data-grp="panduan">
         <button type="button" class="sb-gh" aria-expanded="false" data-tip="Panduan"><span class="t-ic" style="--tc:#c2453b" data-px="panduan"></span><span class="t-l">Panduan</span><span class="sb-chev" data-ic="down"></span></button>
         <div class="sb-sub"><div>
@@ -2595,6 +2620,11 @@ body.beku .hint { bottom: calc(20px + var(--ver-h)); }
           <a href="#/glosarium" data-nav="glosarium" data-tip="Glosarium"><span class="t-ic" style="--tc:#d08a1e" data-px="glosarium"></span><span class="t-l">Glosarium</span></a>
         </div></div>
       </div>
+      <a href="#/" data-nav="home" data-tip="Beranda"><span class="t-ic" style="--tc:#e8743b" data-px="home"></span><span class="t-l">Beranda</span></a>
+      <a href="#/materi" data-nav="katalog" data-tip="Katalog"><span class="t-ic" style="--tc:#8a5cc7" data-px="katalog"></span><span class="t-l">Katalog</span></a>
+      <a href="#/bagian/pengantar" data-nav="materi" data-tip="Materi" id="navMateri"><span class="t-ic" style="--tc:#3e7bd6" data-px="materi"></span><span class="t-l">Materi</span><span class="sb-count" id="badgeMat"></span></a>
+      <a href="#/latihan" data-nav="latihan" data-tip="Latihan"><span class="t-ic" style="--tc:#2f9e6e" data-px="latihan"></span><span class="t-l">Latihan</span><span class="tbadge" id="badgeLat"></span></a>
+      <a href="#/bagian/awal-evaluasi" data-nav="evaluasi" data-tip="Evaluasi"><span class="t-ic" style="--tc:#a0662e" data-px="evaluasi"></span><span class="t-l">Evaluasi</span><span class="tbadge" id="badgeEv"></span></a>
       <div class="sb-grp" data-grp="lainnya">
         <button type="button" class="sb-gh" aria-expanded="false" data-tip="Lainnya"><span class="t-ic" style="--tc:#6b5b8a" data-px="lainnya"></span><span class="t-l">Lainnya</span><span class="sb-chev" data-ic="down"></span></button>
         <div class="sb-sub"><div>
@@ -2639,7 +2669,7 @@ body.beku .hint { bottom: calc(20px + var(--ver-h)); }
 'use strict';
 /* =========================================================================
    SMART EMAILING — modul pelatihan interaktif (Kelompok 7)
-   Tampilan modul 16:9: sampul → menu → bagian pengantar–penutup (materi, latihan, aktivitas interaktif, evaluasi),
+   Tampilan modul 16:9: sampul → menu → bagian pengantar–penutup (materi, latihan, evaluasi),
    evaluasi tanpa pilihan ganda. Semua progres tersimpan di browser.
    ========================================================================= */
 
@@ -2802,6 +2832,10 @@ const A = id => (state.act[id] = state.act[id] || {});
 /* Migrasi ke storyboard v2: latihan jadi 15 soal PG, evaluasi jadi 4 soal, penutup pindah ke penutup */
 if (state.lat && state.lat.v !== 3) state.lat = null;
 if (state.ev && state.ev.v !== 3) state.ev = null;
+/* soal evaluasi 2 dan 4 diganti (revisi ahli media): jawaban evaluasi yang belum selesai tidak cocok lagi dengan soalnya, jadi diulang.
+   Evaluasi yang sudah selesai tetap dengan nilainya. */
+if (state.ev && !state.ev.done && state.ev.soal !== 2) state.ev = null;
+if (state.ev) state.ev.soal = 2;
 if (!state.v2) { delete state.done['latihan-soal']; delete state.done['aktivitas-interaktif']; delete state.act['latihan-soal']; delete state.act['aktivitas-interaktif']; state.v2 = true; }
 
 /* ---------- Suara ---------- */
@@ -2836,7 +2870,7 @@ function celebrate() {
    DATA MATERI
    ========================================================================= */
 const NAMA = 'Syarifudin', NAMAF = 'Syarifudin';
-const ORDER = ['pengantar', 'kegunaan-email', 'bagian-email', 'subject-dan-salam', 'susunan-email', 'perkenalan-dan-cv', 'kesalahan-email', 'praktik-email', 'cc-bcc-waktu', 'follow-up', 'bahasa-formal', 'latihan-soal', 'aktivitas-interaktif', 'awal-evaluasi', 'evaluasi-akhir', 'penutup'];
+const ORDER = ['pengantar', 'kegunaan-email', 'bagian-email', 'subject-dan-salam', 'susunan-email', 'perkenalan-dan-cv', 'kesalahan-email', 'praktik-email', 'cc-bcc-waktu', 'follow-up', 'bahasa-formal', 'latihan-soal', 'awal-evaluasi', 'evaluasi-akhir', 'penutup'];
 const MATERI_BAGIAN = ['kegunaan-email', 'bagian-email', 'subject-dan-salam', 'susunan-email', 'perkenalan-dan-cv', 'kesalahan-email', 'praktik-email', 'cc-bcc-waktu', 'follow-up', 'bahasa-formal'];
 const KKM = 75;
 
@@ -2848,8 +2882,8 @@ const MATERI = [
     desc: 'Susunan email lamaran, cara memperkenalkan diri, melampirkan CV, dan kesalahan yang sering terjadi.' },
   { id: 'm3', no: '03', short: 'Materi 3', title: 'Etika Berkirim Email', icon: 'send', bagian: ['cc-bcc-waktu', 'follow-up', 'bahasa-formal'],
     desc: 'Kapan pakai CC dan BCC, jam yang pas untuk mengirim, cara follow-up ke HR, dan bahasa yang sopan.' },
-  { id: 'latihan', no: '04', short: 'Latihan', title: 'Latihan', icon: 'pen', bagian: ['latihan-soal', 'aktivitas-interaktif'],
-    desc: '15 soal pilihan ganda dengan pembahasan, lalu tiga aktivitas interaktif.' },
+  { id: 'latihan', no: '04', short: 'Latihan', title: 'Latihan', icon: 'pen', bagian: ['latihan-soal'],
+    desc: '15 soal pilihan ganda dengan pembahasan, dibagi per materi.' },
   { id: 'akhir', no: '05', short: 'Evaluasi', title: 'Evaluasi & Penutup', icon: 'flag', bagian: ['awal-evaluasi', 'evaluasi-akhir', 'penutup'],
     desc: 'Cek syarat evaluasi, kerjakan evaluasi akhir, lalu penutup.' },
 ];
@@ -2872,7 +2906,7 @@ const BAGIAN = {
       'Masing-masing punya fungsi. Subject memberi gambaran singkat soal isi email. Isi email memuat pesan utamamu, ditulis jelas dan tidak bertele-tele.'] }],
     narasi: 'Email profesional punya lima bagian. Subject memberi gambaran singkat soal isi email. Salam pembuka menunjukkan rasa hormat. Isi email memuat pesan utama. Salam penutup mengakhiri email dengan sopan, lalu ada tanda tangan di paling bawah. Coba pasang kartu-kartu ini ke tempatnya masing-masing.' },
   'subject-dan-salam': { title: 'Subject, Salam Pembuka, dan Penutup', type: 'Studi kasus + kuis',
-    tujuan: 'Kamu bisa menulis subject yang jelas, dan memilih salam pembuka serta penutup yang pas.',
+    tujuan: 'Kamu bisa menulis subject yang jelas, dan memilih salam pembuka serta penutup yang sesuai.',
     uraian: [
       { h: 'Menulis Subject yang Efektif', p: [
         'Subject adalah hal pertama yang dibaca penerima. Buat singkat dan spesifik, supaya dari judulnya saja orang sudah tahu email ini soal apa.',
@@ -2941,12 +2975,9 @@ const BAGIAN = {
   'latihan-soal': { title: 'Latihan Soal', type: 'Pilihan ganda', wide: true,
     tujuan: 'Mengecek pemahamanmu tentang ketiga materi lewat 15 soal pilihan ganda, lengkap dengan pembahasan.',
     narasi: 'Masuk ke latihan. Ada lima belas soal pilihan ganda, dan setiap kali menjawab, pembahasannya langsung muncul. Skor latihan ini juga jadi salah satu syarat untuk ikut evaluasi.' },
-  'aktivitas-interaktif': { title: 'Aktivitas Interaktif', type: 'Cocokkan, susun, perbaiki', wide: true,
-    tujuan: 'Berlatih lewat tiga aktivitas: mencocokkan istilah, menyusun email follow-up, dan memperbaiki kalimat.',
-    narasi: 'Ada tiga aktivitas di sini. Pilih salah satu, kerjakan sampai selesai, lalu lanjut ke yang berikutnya. Ketiganya perlu diselesaikan sebelum kamu bisa ke tahap evaluasi.' },
   'awal-evaluasi': { title: 'Awal Evaluasi', type: 'Cek syarat', wide: true,
     tujuan: 'Memastikan semua syarat evaluasi sudah terpenuhi.',
-    narasi: 'Sebelum mulai evaluasi, cek dulu syaratnya. Semua materi sudah selesai, skor latihan pilihan ganda sudah mencapai batas minimal, dan ketiga aktivitas interaktif sudah dikerjakan. Kalau semuanya sudah terpenuhi, evaluasi bisa dimulai.' },
+    narasi: 'Sebelum mulai evaluasi, cek dulu syaratnya. Semua materi sudah selesai, dan skor latihan pilihan ganda sudah mencapai batas minimal. Kalau semuanya sudah terpenuhi, evaluasi bisa dimulai.' },
   'evaluasi-akhir': { title: 'Evaluasi Akhir', type: 'Evaluasi akhir', wide: true,
     tujuan: 'Memakai semua yang sudah dipelajari untuk menyusun email lamaran yang efektif dan sopan.',
     narasi: 'Ini evaluasi akhir. Bentuk soalnya mirip dengan yang sudah kamu kerjakan di materi. Bedanya, kali ini tidak ada keterangan benar atau salah, dan tidak ada pembahasan. Nilaimu baru muncul setelah soal terakhir disimpan, jadi kerjakan pelan-pelan saja.' },
@@ -2959,10 +2990,8 @@ const BAGIAN = {
 const materiDone = () => MATERI_BAGIAN.every(id => state.done[id]);
 const evalPassed = () => !!(state.ev && state.ev.done && state.ev.score >= KKM);
 const LAT_MIN = 11; /* syarat evaluasi: latihan PG minimal 70% (11 dari 15 benar) */
-const AKT_KEYS = ['a', 'b', 'c'];
-const aktDone = () => AKT_KEYS.every(k => !!(state.akt && state.akt[k] && state.akt[k].done));
 const latSkor = () => state.lat ? Object.values(state.lat.res || {}).filter(Boolean).length : 0;
-const gateOk = () => materiDone() && latSkor() >= LAT_MIN && aktDone();
+const gateOk = () => materiDone() && latSkor() >= LAT_MIN;
 /* Kunci berurutan: setiap bagian baru terbuka setelah bagian sebelumnya selesai (dibaca + aktivitasnya dikerjakan) */
 const locked = id => {
   if (id === 'awal-evaluasi') return !materiDone();
@@ -2972,12 +3001,15 @@ const locked = id => {
   return i > 0 && !state.done[ORDER[i - 1]];
 };
 const readAll = id => { const s = BAGIAN[id]; if (!s.uraian) return true; const r = A(id).read || []; return s.uraian.every((_, j) => r.includes(j)); };
+/* Aktivitas bagian materi terkunci sampai semua kartu materi di atasnya sudah dibuka (revisi ahli media).
+   Pengecualian: bagian uraianAfter (penjelasan sengaja dibuka setelah aktivitas), dan progres lama yang aktivitasnya sudah beres. */
+const actLocked = id => { const s = BAGIAN[id]; return !!(MATERI_BAGIAN.includes(id) && s.uraian && !s.uraianAfter && !state.done[id] && !A(id).actOk && !readAll(id)); };
 const doneCount = () => ORDER.filter(id => state.done[id]).length;
 const pct = () => Math.round(doneCount() / ORDER.length * 100);
 const nextOf = id => id === 'penutup' ? null : '#/bagian/' + ORDER[ORDER.indexOf(id) + 1];
 const prevOf = id => ORDER.indexOf(id) > 0 ? '#/bagian/' + ORDER[ORDER.indexOf(id) - 1] : '#/materi';
 const resumeHref = () => {
-  const id = ORDER.slice(0, 13).find(x => !state.done[x]);
+  const id = ORDER.slice(0, ORDER.indexOf('awal-evaluasi')).find(x => !state.done[x]);
   if (id) return '#/bagian/' + id;
   return '#/bagian/' + (!gateOk() ? 'awal-evaluasi' : !evalPassed() ? 'evaluasi-akhir' : 'penutup');
 };
@@ -3065,14 +3097,13 @@ const PEEK_TEKS = {
   'follow-up': 'Belum ada kabar dari HR? Di sini dibahas cara menanyakannya dengan sopan.',
   'bahasa-formal': 'Ubah kalimat santai jadi formal dan sopan, tanpa terdengar kaku.',
   'latihan-soal': '15 soal pilihan ganda dari ketiga materi. Pembahasannya langsung muncul setiap kali menjawab.',
-  'aktivitas-interaktif': 'Tiga aktivitas bareng Salsa Rahma: cocokkan istilah, susun email follow-up, dan perbaiki kalimat.',
-  'awal-evaluasi': 'Cek tiga syarat sebelum evaluasi: materi selesai, latihan minimal 70% benar, dan ketiga aktivitas interaktif sudah dikerjakan.',
+  'awal-evaluasi': 'Cek dua syarat sebelum evaluasi: materi selesai dan latihan minimal 70% benar.',
   'evaluasi-akhir': 'Empat soal akhir tanpa tanda benar atau salah. Nilainya baru keluar di akhir.',
   'penutup': 'Rangkuman satu halaman yang bisa disimpan, ditambah tempat untuk memberi masukan.',
 };
 const peekInfo = id => {
   const s = BAGIAN[id], m = materiOf(id), i = ORDER.indexOf(id);
-  const why = id === 'awal-evaluasi' ? 'Selesaikan semua bagian materi dulu.' : id === 'evaluasi-akhir' ? 'Penuhi tiga syarat di Awal Evaluasi dulu.' : id === 'penutup' ? `Lulus evaluasi dulu (nilai minimal ${KKM}).` : i < 1 ? '' : `Selesaikan ${BAGIAN[ORDER[i - 1]].title} dulu.`;
+  const why = id === 'awal-evaluasi' ? 'Selesaikan semua bagian materi dulu.' : id === 'evaluasi-akhir' ? 'Penuhi dua syarat di Awal Evaluasi dulu.' : id === 'penutup' ? `Lulus evaluasi dulu (nilai minimal ${KKM}).` : i < 1 ? '' : `Selesaikan ${BAGIAN[ORDER[i - 1]].title} dulu.`;
   return { grp: m ? m.short : '', title: s.title, type: s.type, desc: PEEK_TEKS[id] || s.tujuan, st: state.done[id] ? 'done' : locked(id) ? 'lock' : 'open', why };
 };
 (() => {
@@ -3132,7 +3163,6 @@ const ACT_HEAD = {
   _: ['pointer', 'Aktivitas', 'Coba sendiri'],
   'pengantar': ['inbox', 'Pengantar', 'Sebelum mulai'],
   'latihan-soal': ['pen', 'Latihan soal', 'Jawab dan baca pembahasannya'],
-  'aktivitas-interaktif': ['grid', 'Aktivitas interaktif', 'Pilih aktivitasnya'],
   'awal-evaluasi': ['list', 'Awal evaluasi', 'Cek syarat evaluasi'],
   'evaluasi-akhir': ['flag', 'Evaluasi akhir', 'Kerjakan evaluasinya'],
   'penutup': ['award', 'Penutup', 'Rangkuman pelatihan'],
@@ -3187,7 +3217,7 @@ function renderSteps(id) {
 
 function lessonNav(id) {
   const nx = nextOf(id);
-  const label = { 'bahasa-formal': 'Ke latihan soal', 'latihan-soal': 'Ke aktivitas interaktif', 'aktivitas-interaktif': 'Ke awal evaluasi', 'awal-evaluasi': 'Mulai evaluasi', 'evaluasi-akhir': 'Ke penutup' }[id] || 'Lanjut';
+  const label = { 'bahasa-formal': 'Ke latihan soal', 'latihan-soal': 'Ke awal evaluasi', 'awal-evaluasi': 'Mulai evaluasi', 'evaluasi-akhir': 'Ke penutup' }[id] || 'Lanjut';
   return `<a class="btn btn-outline" href="${prevOf(id)}">${icon('left')} Sebelumnya</a>
     ${nx ? `<a class="btn btn-primary ${state.done[id] ? '' : 'is-locked'}" id="nextBtn" href="${nx}">${label} ${icon('right')}</a>` : id === 'penutup' ? `<a class="btn btn-primary" href="#/">Selesai ${icon('check')}</a>` : ''}`;
 }
@@ -3197,7 +3227,7 @@ function mountBagian(id) {
   if (btn) btn.addEventListener('click', e => {
     if (!btn.classList.contains('is-locked')) return;
     e.preventDefault();
-    const tahap = { 'latihan-soal': 'Jawab semua 15 soal latihan dulu, ya.', 'aktivitas-interaktif': 'Kerjakan ketiga aktivitas interaktif dulu, ya.', 'awal-evaluasi': 'Syarat evaluasi belum terpenuhi semua.', 'evaluasi-akhir': `Nilai evaluasi minimal ${KKM} untuk membuka penutup.` }[id];
+    const tahap = { 'latihan-soal': 'Jawab semua 15 soal latihan dulu, ya.', 'awal-evaluasi': 'Syarat evaluasi belum terpenuhi semua.', 'evaluasi-akhir': `Nilai evaluasi minimal ${KKM} untuk membuka penutup.` }[id];
     if (tahap) { toast(tahap); $('#aktivitas').scrollIntoView({ behavior: 'smooth' }); return; }
     const st = A(id), baca = !readAll(id);
     if (baca && st.actOk) { toast('Aktivitasnya sudah selesai. Tinggal baca kartu materi yang belum dibuka.'); $('#uraian').scrollIntoView({ behavior: 'smooth' }); }
@@ -3208,7 +3238,7 @@ function mountBagian(id) {
   if (ur) ur.addEventListener('click', e => {
     const g = e.target.closest('[data-go-act]'); if (g) { $('#aktivitas').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     const b = e.target.closest('[data-step]'); if (!b || b.disabled) return;
-    A(id).step = Math.max(0, +b.dataset.step); save(); sfx(); renderSteps(id); finish(false);
+    A(id).step = Math.max(0, +b.dataset.step); save(); sfx(); renderSteps(id); mountAct(); finish(false);
   });
   /* Bagian selesai = aktivitas beres + semua kartu materi sudah dibuka */
   const finish = silent => {
@@ -3228,7 +3258,20 @@ function mountBagian(id) {
     if (readAll(id)) finish(silent);
     else if (first && !silent) { sfx('ok'); toast('Aktivitas selesai. Bagian berikutnya terbuka setelah semua kartu materi dibaca.'); }
   };
-  ACT[id]($('#activity'), done, A(id));
+  /* aktivitas baru dipasang setelah semua kartu materi dibuka; sebelum itu hanya kartu terkunci */
+  let actOn = false;
+  const mountAct = () => {
+    const box = $('#activity'); if (!box || actOn) return;
+    if (actLocked(id)) {
+      const n = BAGIAN[id].uraian.length, r = (A(id).read || []).length;
+      box.innerHTML = `<div class="step-card locked act-lock">${icon('lock')}<div><b>Aktivitas masih terkunci</b><p>Buka semua kartu materi di atas dulu (${r} dari ${n} sudah dibuka). Setelah itu, klik <b>Kerjakan aktivitas</b>.</p><button type="button" class="btn btn-primary btn-sm" data-go-uraian>${icon('up')} Ke kartu materi</button></div></div>`;
+      $('[data-go-uraian]', box).onclick = () => $('#uraian').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    actOn = true;
+    ACT[id](box, done, A(id));
+  };
+  mountAct();
   if (MATERI_BAGIAN.includes(id)) hintCoach(id);
 }
 
@@ -3312,7 +3355,7 @@ ACT['pengantar'] = (el, done, st) => {
     <div class="i1-map">
       <h3>Isinya ada tiga</h3>
       <ol>${MATERI.filter(m => /^m\d$/.test(m.id)).map(m => `<li><a href="#/bagian/${m.bagian[0]}"><span>${m.no}</span>${m.title}</a></li>`).join('')}</ol>
-      <div class="i1-post">${icon('pen')} Setelah itu ada latihan soal dan aktivitas interaktif, lalu evaluasi.</div>
+      <div class="i1-post">${icon('pen')} Setelah itu ada latihan soal, lalu evaluasi.</div>
       <button type="button" class="btn btn-primary" data-ready>${icon('check')} Oke, aku siap</button>
     </div>
   </div>`;
@@ -3822,9 +3865,10 @@ const EVAL_LAMA = [
 /* ---------- Bank soal EVALUASI AKHIR evaluasi-akhir (4 soal dari interaksi di materi) ---------- */
 const EVALUASI = [
   { type: 'slots', tag: 'Seret & letakkan', q: 'Seret setiap kartu ke urutan bagian email profesional yang benar.', slots: ['Bagian 1', 'Bagian 2', 'Bagian 3', 'Bagian 4', 'Bagian 5'], cards: ['Subject line', 'Salam pembuka', 'Isi email', 'Salam penutup', 'Tanda tangan'] },
-  { type: 'mcq', tag: 'Pilih jawaban', q: 'Salsa Rahma melamar posisi Content Writer. Subject email mana yang paling tepat?', opts: ['Lamaran kerja', 'Tolong dibaca ya kak', 'Application for Content Writer – Salsa Rahma', 'PENTING!!!'], a: 2 },
+  /* revisi ahli media: soal evaluasi tidak mengulang soal latihan, dan bentuk interaksinya bukan pilihan ganda */
+  { ...EVAL_LAMA[1], tag: 'Pasangkan' },
   { ...EVAL_LAMA[3], tag: 'Tandai kesalahan' },
-  { type: 'mcq', tag: 'Pilih kalimat', q: 'Pilih kalimat yang paling tepat untuk email follow-up ke HR.', opts: ['Kak, lamaran aku gimana ya? 🙏', 'Mohon informasi mengenai perkembangan proses seleksi. Terima kasih.', 'TOLONG SEGERA DIBALAS!!!'], a: 1 },
+  { ...EVAL_LAMA[6], tag: 'Urutkan langkah' },
 ];
 
 /* =========================================================================
@@ -3838,116 +3882,22 @@ ACT['latihan-soal'] = (el, done) => {
 };
 
 /* =========================================================================
-   aktivitas-interaktif — AKTIVITAS INTERAKTIF: A cocokkan istilah, B susun follow-up, C perbaiki kalimat
-   Tokoh: Salsa Rahma, pelamar posisi Content Writer
-   ========================================================================= */
-const AKT_A = { type: 'slots', q: 'Seret setiap istilah ke definisi yang sesuai.',
-  slots: ['Ringkasan singkat isi email yang pertama kali dilihat penerima', 'Mengirim salinan ke pihak lain yang perlu tahu isi email', 'Mengirim salinan tanpa memperlihatkan identitas penerima lain', 'Email untuk menanyakan perkembangan proses rekrutmen', 'Nama lengkap dan kontak pengirim di akhir email'],
-  cards: ['Subject line', 'CC', 'BCC', 'Follow-up', 'Signature'] };
-const AKT_B = { type: 'slots', q: 'Susun kalimat email follow-up Salsa dari atas ke bawah.',
-  slots: ['1', '2', '3', '4', '5'],
-  cards: ['Yth. Tim Rekrutmen PT Maju Jaya,', 'Saya Salsa Rahma, pelamar posisi Content Writer.', 'Pada (tanggal) saya telah mengirimkan lamaran beserta CV dan portofolio. Mohon informasi mengenai perkembangan proses seleksi.', 'Terima kasih atas waktu dan perhatian Bapak/Ibu.', 'Hormat saya, Salsa Rahma'] };
-const AKT_C = [
-  { segs: ['Halo kak,', 'saya Salsa Rahma, pelamar posisi Content Writer.'], bad: 0, opts: ['Yth. Tim Rekrutmen,', 'Hai min,', 'Halo kakak,'], a: 0, why: 'Email resmi dibuka dengan sapaan yang hormat, misalnya “Yth. Tim Rekrutmen,”.' },
-  { segs: ['Saya sudah mengirimkan CV dan portofolio,', 'tolong dicek ya!!!'], bad: 1, opts: ['cek dong!!', 'mohon dapat diperiksa.', 'buruan dicek 🙏'], a: 1, why: 'Hindari tanda seru berlebihan dan nada memerintah. Pakai kalimat permohonan yang sopan.' },
-  { segs: ['Mohon informasi mengenai perkembangan proses seleksi.', 'Thx 🙏'], bad: 1, opts: ['Makasih kak 😊', 'TERIMA KASIH!!!', 'Terima kasih atas waktu dan perhatian Bapak/Ibu.'], a: 2, why: 'Hindari singkatan, emoji, dan huruf kapital semua. Tulis ucapan terima kasih yang lengkap.' },
-];
-const AKT_INFO = {
-  a: ['A', 'branch', 'Cocokkan istilah', 'Seret 5 istilah ke definisinya. 1 poin per pasangan.', 5],
-  b: ['B', 'list', 'Susun email follow-up', 'Urutkan 5 kalimat email follow-up Salsa. 1 poin kalau urutannya benar semua.', 1],
-  c: ['C', 'type', 'Perbaiki kalimat', 'Ketuk bagian kalimat yang tidak pantas, lalu pilih penggantinya. 1 poin per kalimat.', 3],
-};
-ACT['aktivitas-interaktif'] = (el, done) => {
-  const K = state.akt = state.akt || {}; save();
-  const st = k => (K[k] = K[k] || {});
-  const finishAll = silent => { if (aktDone()) done(silent); };
-  const menu = () => {
-    el.innerHTML = `<p class="muted">Kerjakan ketiga aktivitas. Urutannya bebas, dan semuanya harus selesai sebelum lanjut.</p>
-      <div class="akt-grid">${AKT_KEYS.map(k => { const [L, ic, t, d, max] = AKT_INFO[k], s = K[k] || {}; return `<button type="button" class="akt-card ${s.done ? 'done' : ''}" data-open="${k}">
-        <span class="akt-l">${s.done ? icon('check') : L}</span><span class="akt-ic">${icon(ic)}</span>
-        <b>${t}</b><small>${d}</small>
-        <span class="akt-st">${s.done ? `Skor ${s.score}/${max} · kerjakan lagi` : 'Belum dikerjakan'}</span></button>`; }).join('')}</div>
-      <p class="akt-sum">${icon('check')} ${AKT_KEYS.filter(k => K[k] && K[k].done).length} dari 3 aktivitas selesai</p>`;
-  };
-  const frame = (k, inner) => `<div class="akt-frame"><div class="akt-top"><button type="button" class="btn btn-outline btn-sm" data-menu>${icon('left')} Daftar aktivitas</button><b>Aktivitas ${AKT_INFO[k][0]} · ${AKT_INFO[k][2]}</b></div>${inner}</div>`;
-  /* A dan B: seret kartu, lalu periksa */
-  const slotAct = (k, q, scoreOf, msg) => {
-    const s = st(k), checked = !!s.checked, a = s.ans || qInit(q);
-    el.innerHTML = frame(k, `<div id="qbox"></div><div class="fb" id="qfb" hidden></div>
-      <div class="quiz-foot">${checked ? `<button type="button" class="btn btn-outline btn-sm" data-redo>${icon('refresh')} Coba lagi</button><button type="button" class="btn btn-primary btn-sm" data-menu>Kembali ke daftar ${icon('right')}</button>` : `<button type="button" class="btn btn-primary btn-sm" data-cek ${qAnswered(q, a) ? '' : 'disabled'}>Periksa</button>`}</div>`);
-    qRender($('#qbox', el), q, a, { mode: 'latihan', checked, onChange: v => { s.ans = v; save(); slotAct(k, q, scoreOf, msg); } });
-    if (checked) showFb($('#qfb', el), s.score === AKT_INFO[k][4], msg(s.score));
-    el.querySelector('[data-cek]') && (el.querySelector('[data-cek]').onclick = () => {
-      s.checked = true; s.score = scoreOf(s.ans); s.done = true; save(); logAct('akt', k, { s: s.score }); sfx(s.score === AKT_INFO[k][4] ? 'ok' : 'no'); updateBar(); slotAct(k, q, scoreOf, msg); finishAll(false);
-    });
-    el.querySelector('[data-redo]') && (el.querySelector('[data-redo]').onclick = () => { s.checked = false; s.ans = null; q._ord = null; save(); slotAct(k, q, scoreOf, msg); });
-  };
-  const actA = () => slotAct('a', AKT_A, a => a.filter((v, i) => v === i).length,
-    sc => sc === 5 ? 'Semua istilah sudah cocok dengan definisinya.' : `Skormu ${sc}/5. Pasangan yang benar: Subject line = ringkasan isi email, CC = salinan untuk pihak yang perlu tahu, BCC = salinan tanpa memperlihatkan penerima lain, Follow-up = menanyakan perkembangan rekrutmen, Signature = nama dan kontak.`);
-  const actB = () => slotAct('b', AKT_B, a => (a.every((v, i) => v === i) ? 1 : 0),
-    sc => sc === 1 ? 'Urutan email follow-up Salsa sudah benar.' : 'Belum tepat. Urutan yang benar: salam pembuka → perkenalan → tujuan → ucapan terima kasih → penutup.');
-  /* C: ketuk bagian yang tidak pantas, lalu pilih penggantinya */
-  const actC = () => {
-    const s = st('c'); s.i = s.i || 0; s.pts = s.pts || {};
-    if (s.i >= AKT_C.length) {
-      el.innerHTML = frame('c', `<div class="akt-end">${icon('check')}<h3>Ketiga kalimat sudah diperbaiki</h3><p class="muted">Skor ${s.score}/3.</p>
-        <div class="row-btns"><button type="button" class="btn btn-outline btn-sm" data-redo>${icon('refresh')} Coba lagi</button><button type="button" class="btn btn-primary btn-sm" data-menu>Kembali ke daftar ${icon('right')}</button></div></div>`);
-      el.querySelector('[data-redo]').onclick = () => { K.c = { done: s.done, score: s.score }; save(); actC(); };
-      return;
-    }
-    const c = AKT_C[s.i], found = !!s.found, fixed = s.fixed;
-    el.innerHTML = frame('c', `<div class="act-head"><span class="act-tag">${icon('type')} Kalimat ${s.i + 1} dari ${AKT_C.length}</span></div>
-      <p class="q">${found ? 'Pilih pengganti yang paling tepat.' : 'Ketuk bagian kalimat yang tidak pantas untuk email profesional.'}</p>
-      <div class="fix-line">${c.segs.map((t, j) => `<button type="button" class="fix-seg ${found && j === c.bad ? (fixed ? 'fixed' : 'bad') : ''}" data-seg="${j}" ${found ? 'disabled' : ''}>${j === c.bad && fixed ? c.opts[c.a] : t}</button>`).join(' ')}</div>
-      ${found && !fixed ? `<div class="opts">${c.opts.map((t, j) => `<button type="button" class="opt" data-rep="${j}"><span class="opt-l">${'ABC'[j]}</span><span class="opt-t">${t}</span></button>`).join('')}</div>` : ''}
-      <div class="fb" id="qfb" hidden></div>
-      ${fixed ? `<div class="quiz-foot"><button type="button" class="btn btn-primary btn-sm" data-nextc>${s.i === AKT_C.length - 1 ? 'Selesai' : 'Kalimat berikutnya'} ${icon('right')}</button></div>` : ''}`);
-    if (fixed) showFb($('#qfb', el), true, `Tepat! ${c.why}`);
-    el.querySelectorAll('[data-seg]').forEach(b => b.onclick = () => {
-      if (+b.dataset.seg === c.bad) { s.found = true; save(); sfx('ok'); actC(); }
-      else { sfx('no'); showFb($('#qfb', el), false, 'Bagian ini sudah tepat. Cari bagian lain yang kurang pantas.'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
-    });
-    el.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => {
-      const j = +b.dataset.rep;
-      if (s.pts[s.i] === undefined) s.pts[s.i] = j === c.a ? 1 : 0;
-      if (j === c.a) { s.fixed = true; save(); sfx('ok'); actC(); }
-      else { save(); sfx('no'); b.classList.add('no'); b.disabled = true; showFb($('#qfb', el), false, 'Belum tepat. Pilih pengganti yang lebih sopan dan formal.'); }
-    });
-    const nx = el.querySelector('[data-nextc]');
-    if (nx) nx.onclick = () => {
-      s.i++; s.found = false; s.fixed = false;
-      if (s.i >= AKT_C.length) { s.score = Object.values(s.pts).reduce((t, v) => t + v, 0); s.done = true; logAct('akt', 'c', { s: s.score }); updateBar(); finishAll(false); }
-      save(); sfx(); actC();
-    };
-  };
-  const open = { a: actA, b: actB, c: () => { const s = st('c'); if (s.done && s.i >= AKT_C.length) { actC(); return; } if (!s.i || s.i >= AKT_C.length) { K.c = { done: s.done, score: s.score, i: 0, pts: {} }; save(); } actC(); } };
-  menu();
-  finishAll(true);
-  if (state.aktOpen && open[state.aktOpen]) { const k = state.aktOpen; delete state.aktOpen; save(); open[k](); }
-  el.addEventListener('click', e => {
-    const o = e.target.closest('[data-open]'); if (o) { sfx(); open[o.dataset.open](); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-    if (e.target.closest('[data-menu]')) { sfx(); menu(); }
-  });
-};
-
-/* =========================================================================
-   awal-evaluasi — AWAL EVALUASI: pos pemeriksaan tiga syarat sebelum evaluasi
+   awal-evaluasi — AWAL EVALUASI: pos pemeriksaan dua syarat sebelum evaluasi
    ========================================================================= */
 ACT['awal-evaluasi'] = (el, done) => {
   const kurang = MATERI_BAGIAN.find(id => !state.done[id]);
-  const mDone = MATERI_BAGIAN.filter(id => state.done[id]).length, aDone = AKT_KEYS.filter(k => state.akt && state.akt[k] && state.akt[k].done).length;
+  const mDone = MATERI_BAGIAN.filter(id => state.done[id]).length;
   const syarat = [
     [materiDone(), 'book', 'Selesaikan semua materi', 'Semua bagian materi dibaca dan aktivitasnya dikerjakan.', mDone, MATERI_BAGIAN.length, kurang ? '#/bagian/' + kurang : '#/bagian/kegunaan-email'],
     [latSkor() >= LAT_MIN, 'clipcheck', `Latihan soal minimal ${LAT_MIN} benar`, `70% dari ${LATIHAN.length} soal pilihan ganda di halaman Latihan.`, Math.min(latSkor(), LAT_MIN), LAT_MIN, '#/latihan'],
-    [aktDone(), 'grid', 'Kerjakan 3 aktivitas interaktif', 'Cocokkan istilah, susun email follow-up, dan perbaiki kalimat.', aDone, 3, '#/bagian/aktivitas-interaktif'],
   ];
   const ok = gateOk(), n = syarat.filter(s => s[0]).length, firstTodo = syarat.find(s => !s[0]);
   el.innerHTML = `<section class="cp">
     <div class="cp-hero">
-      <div class="cp-ring" style="--p:${n / 3 * 100}"><b>${n}<small>/3</small></b><span>syarat</span></div>
+      <div class="cp-ring" style="--p:${n / syarat.length * 100}"><b>${n}<small>/${syarat.length}</small></b><span>syarat</span></div>
       <div class="cp-t"><small class="ph-k">Awal evaluasi</small>
         <h1>${ok ? 'Syarat evaluasi terpenuhi' : 'Cek syarat evaluasi'}</h1>
-        <p>${ok ? `Ketiga syarat sudah terpenuhi. Evaluasi berisi ${EVALUASI.length} soal, dan nilai minimal ${KKM} untuk lulus.` : `Penuhi ${3 - n} syarat lagi untuk membuka evaluasi akhir. Klik <b>Kerjakan</b> untuk langsung ke bagian yang kurang.`}</p></div>
+        <p>${ok ? `Kedua syarat sudah terpenuhi. Evaluasi berisi ${EVALUASI.length} soal, dan nilai minimal ${KKM} untuk lulus.` : `Penuhi ${syarat.length - n} syarat lagi untuk membuka evaluasi akhir. Klik <b>Kerjakan</b> untuk langsung ke bagian yang kurang.`}</p></div>
     </div>
     <ol class="cp-steps">${syarat.map(([y, ic, t, d, cur, max, h], i) => `<li class="cp-step ${y ? 'ok' : ''}" style="--i:${i}">
       <span class="cp-n">${y ? icon('check') : i + 1}</span>
@@ -3957,7 +3907,7 @@ ACT['awal-evaluasi'] = (el, done) => {
       ${y ? `<span class="cp-ok">${icon('check')} Terpenuhi</span>` : `<a class="btn btn-primary btn-sm" href="${h}">Kerjakan ${icon('right')}</a>`}
     </li>`).join('')}</ol>
     <div class="cp-go">${ok ? `<a class="gbtn y lg" href="#/bagian/evaluasi-akhir">${icon('flag')} Mulai evaluasi</a><small>Kamu bisa membaca aturannya dulu sebelum soal pertama.</small>`
-      : `<span class="gbtn lg cp-off" aria-disabled="true">${icon('lock')} Mulai evaluasi</span><small>Terbuka setelah ketiga syarat terpenuhi. Berikutnya: <a href="${firstTodo[6]}">${firstTodo[2].toLowerCase()}</a>.</small>`}</div>
+      : `<span class="gbtn lg cp-off" aria-disabled="true">${icon('lock')} Mulai evaluasi</span><small>Terbuka setelah kedua syarat terpenuhi. Berikutnya: <a href="${firstTodo[6]}">${firstTodo[2].toLowerCase()}</a>.</small>`}</div>
   </section>`;
   if (ok) done(!!state.done['awal-evaluasi']);
 };
@@ -3969,10 +3919,12 @@ const EV_CARA = {
   slots: 'Seret setiap kartu ke kotak bagian yang tepat. Di HP: ketuk kartunya, lalu ketuk kotaknya. Ketuk kartu yang sudah terpasang untuk mengembalikannya.',
   mcq: 'Pilih satu jawaban yang menurutmu paling tepat.',
   spot: 'Ketuk setiap bagian email yang menurutmu salah. Ketuk lagi untuk membatalkan.',
+  match: 'Pilih pasangan yang tepat untuk setiap baris dari daftar pilihan.',
+  order: 'Pakai tombol panah untuk menaikkan atau menurunkan langkah sampai urutannya benar.',
 };
 const evFocus = on => document.body.classList.toggle('focus-mode', on);
 ACT['evaluasi-akhir'] = (el, done) => {
-  const E = state.ev = state.ev || { v: 3, i: 0, ans: {}, done: false }; save();
+  const E = state.ev = state.ev || { v: 3, soal: 2, i: 0, ans: {}, done: false }; save();
   const N = EVALUASI.length;
   const anim = (sel, frames, ms) => { const c = $(sel, el); if (!c || reduced) return; try { c.animate(frames, { duration: ms, easing: 'cubic-bezier(.2,.8,.2,1)' }); } catch (e) { /* tanpa animasi */ } };
   onLeave(() => evFocus(false));
@@ -4042,7 +3994,7 @@ ACT['evaluasi-akhir'] = (el, done) => {
   else if (E.started) render(); else intro();
   el.onclick = e => {
     if (e.target.closest('[data-start]')) { E.started = true; save(); sfx(); render(); scrollTo({ top: 0 }); return; }
-    if (e.target.closest('[data-retry]')) { EVALUASI.forEach(q => { q._ord = null; }); state.ev = { v: 3, i: 0, ans: {}, done: false, started: true }; save(); updateBar(); ACT['evaluasi-akhir'](el, done); return; }
+    if (e.target.closest('[data-retry]')) { EVALUASI.forEach(q => { q._ord = null; }); state.ev = { v: 3, soal: 2, i: 0, ans: {}, done: false, started: true }; save(); updateBar(); ACT['evaluasi-akhir'](el, done); return; }
     const sv = e.target.closest('[data-save]');
     if (sv && !sv.disabled) {
       sfx();
@@ -4119,7 +4071,6 @@ function xpParts() {
     ['book', 'Bagian materi (50/bagian)', MATERI_BAGIAN.filter(id => state.done[id]).length * 50, MATERI_BAGIAN.length * 50],
     ['pen', 'Soal latihan benar (20/soal)', latBenar() * 20, LATIHAN.length * 20],
     ['star', 'Bonus combo latihan (10 × combo terbaik)', Math.min(state.lat && state.lat.best || 0, LATIHAN.length) * 10, LATIHAN.length * 10],
-    ['grid', 'Aktivitas interaktif (30/aktivitas)', AKT_KEYS.filter(k => state.akt && state.akt[k] && state.akt[k].done).length * 30, 90],
     ['flag', 'Nilai evaluasi (×3)', ev === null ? 0 : ev * 3, 300],
     ['award', 'Bonus lulus evaluasi', evalPassed() ? 100 : 0, 100],
     ['check', 'Penutup', state.done['penutup'] ? 30 : 0, 30],
@@ -4142,7 +4093,6 @@ const BADGES = [
   { k: 'rajin', ic: 'pen', t: 'Capaian Terpenuhi', d: `Latihan minimal ${LAT_MIN} dari ${LATIHAN.length} benar.`, to: '#/bagian/latihan-soal', ok: () => latBenar() >= LAT_MIN },
   { k: 'jitu', ic: 'target', t: 'Latihan Sempurna', d: 'Semua soal latihan dijawab benar.', to: '#/bagian/latihan-soal', ok: () => latBenar() === LATIHAN.length },
   { k: 'combo', ic: 'star', t: 'Tak Terbendung', d: 'Combo 5× di latihan soal.', to: '#/bagian/latihan-soal', ok: () => !!(state.lat && state.lat.best >= 5) },
-  { k: 'akt', ic: 'grid', t: 'Serba Bisa', d: 'Menyelesaikan ketiga aktivitas interaktif.', to: '#/bagian/aktivitas-interaktif', ok: aktDone },
   { k: 'lulus', ic: 'flag', t: 'Lulus Evaluasi', d: `Nilai evaluasi minimal ${KKM}.`, to: '#/bagian/evaluasi-akhir', ok: evalPassed },
   { k: 'seratus', ic: 'award', t: 'Nilai Sempurna', d: 'Nilai evaluasi 100.', to: '#/bagian/evaluasi-akhir', ok: () => evScore() === 100 },
   { k: 'masukan', ic: 'chat', t: 'Memberi Masukan', d: 'Mengisi masukan di penutup.', to: '#/bagian/penutup', ok: () => !!state.feedback },
@@ -4276,7 +4226,6 @@ function setStat(S) {
   return { dijawab, benar, n: S.ix.length, status, last, tries: (inf.tries || []).length };
 }
 const STATUS_TXT = { new: 'Belum mulai', go: 'Sedang dikerjakan', done: 'Selesai' };
-const aktStat = k => { const s = (state.akt || {})[k] || {}; return { status: s.done ? 'done' : s.i || s.ans ? 'go' : 'new', score: s.score }; };
 const latDijawab = () => Object.keys(latState().res || {}).length;
 
 function exCard(S) {
@@ -4292,22 +4241,13 @@ function exCard(S) {
     <div class="ex-cta">${cta}</div>
   </article>`;
 }
-function aktCard(k) {
-  const [L, ic, t, d, max] = AKT_INFO[k], st = aktStat(k), lk = locked('aktivitas-interaktif');
-  return `<article class="ex-card ${st.status} ${lk ? 'locked' : ''}">
-    <div class="ex-top"><span class="ex-no">${icon(ic)}</span><span class="ex-st ${st.status}">${STATUS_TXT[st.status]}</span></div>
-    <h3>Aktivitas ${L} · ${t}</h3><small class="ex-topik">${d}</small>
-    <div class="ex-meta"><span>${icon('award')} ${st.status === 'done' ? `Skor ${st.score}/${max}` : 'Belum ada skor'}</span></div>
-    <div class="ex-cta">${lk ? `<span class="btn btn-outline btn-sm" aria-disabled="true">${icon('lock')} Selesaikan latihan soal dulu</span>` : `<a class="btn ${st.status === 'done' ? 'btn-outline' : 'btn-primary'} btn-sm" href="#/bagian/aktivitas-interaktif" data-akt-open="${k}">${st.status === 'done' ? 'Kerjakan lagi' : 'Mulai aktivitas'} ${icon('right')}</a>`}</div>
-  </article>`;
-}
 function retrySet(id) {
   const S = setOf(id), L = latState();
   S.ix.forEach(g => { delete L.ans[g]; delete L.res[g]; });
   const inf = setInfo(id); inf.finished = false; inf.i = 0; inf.startedAt = null; L.streak = 0;
   save(); updateBar();
 }
-/* klik tombol "Ulangi" / "Mulai aktivitas" di kartu mana pun */
+/* klik tombol "Ulangi" di kartu mana pun */
 document.addEventListener('click', e => {
   const r = e.target.closest('[data-retry-set]');
   if (r) {
@@ -4320,20 +4260,17 @@ document.addEventListener('click', e => {
     });
     return;
   }
-  const a = e.target.closest('[data-akt-open]'); if (a) { state.aktOpen = a.dataset.aktOpen; save(); }
 });
 
 /* ---------- Halaman daftar latihan ---------- */
 function viewLatihanList() {
   const benar = latSkor(), lk = locked('latihan-soal');
   return `<div class="page wrap lms">
-    <header class="ph"><div><h1>Latihan</h1><p>Latihan soal per materi dan aktivitas interaktif. Hasilnya dipakai untuk syarat evaluasi.</p></div>
-      <div class="ph-sum"><div><b>${benar}/${LATIHAN.length}</b><small>soal benar</small></div><div><b>${AKT_KEYS.filter(k => aktStat(k).status === 'done').length}/3</b><small>aktivitas selesai</small></div><div class="${benar >= LAT_MIN ? 'ok' : ''}"><b>${benar >= LAT_MIN ? icon('check') : `${LAT_MIN}`}</b><small>${benar >= LAT_MIN ? 'syarat latihan terpenuhi' : 'benar minimal untuk evaluasi'}</small></div></div></header>
+    <header class="ph"><div><h1>Latihan</h1><p>Latihan soal pilihan ganda per materi. Hasilnya dipakai untuk syarat evaluasi.</p></div>
+      <div class="ph-sum"><div><b>${benar}/${LATIHAN.length}</b><small>soal benar</small></div><div class="${benar >= LAT_MIN ? 'ok' : ''}"><b>${benar >= LAT_MIN ? icon('check') : `${LAT_MIN}`}</b><small>${benar >= LAT_MIN ? 'syarat latihan terpenuhi' : 'benar minimal untuk evaluasi'}</small></div></div></header>
     ${lk ? `<div class="note-lock">${icon('lock')}<div><b>Latihan masih terkunci</b><p>Selesaikan semua bagian materi dulu. ${MATERI_BAGIAN.filter(id => state.done[id]).length} dari ${MATERI_BAGIAN.length} bagian materi sudah selesai.</p></div><a class="btn btn-primary btn-sm" href="${resumeHref()}">Lanjutkan materi ${icon('right')}</a></div>` : ''}
     <h2 class="sec-h">Latihan soal <small>pilihan ganda · pembahasan langsung muncul</small></h2>
     <div class="ex-grid">${LAT_SETS.map(exCard).join('')}</div>
-    <h2 class="sec-h">Aktivitas interaktif <small>bersama Salsa Rahma</small></h2>
-    <div class="ex-grid">${AKT_KEYS.map(aktCard).join('')}</div>
   </div>`;
 }
 
@@ -4364,11 +4301,11 @@ function mountQuiz(S) {
       <section class="qz-card"><span class="act-tag">${icon('pen')} ${q.topic}</span><div id="qbox"></div><div class="fb" id="qfb" hidden></div><div id="qrel"></div></section>
       <footer class="qz-foot">
         <button type="button" class="btn btn-outline" data-prev ${k === 0 ? 'disabled' : ''}>${icon('left')} Sebelumnya</button>
-        <div class="qz-main">${checked ? '' : `<button type="button" class="btn btn-primary" data-check ${a === null ? 'disabled' : ''}>Jawab</button>`}
-          <button type="button" class="btn ${dijawab === n ? 'btn-gold' : 'btn-outline'}" data-finish>${icon('flag')} Selesai</button></div>
+        <div class="qz-main"><button type="button" class="btn ${dijawab === n ? 'btn-gold' : 'btn-outline'}" data-finish>${icon('flag')} Selesai</button></div>
         <button type="button" class="btn ${checked && k < n - 1 ? 'btn-primary' : 'btn-outline'}" data-next ${k === n - 1 ? 'disabled' : ''}>Berikutnya ${icon('right')}</button>
       </footer>`;
-    qRender($('#qbox', box), q, a, { mode: 'latihan', checked, onChange: v => { L.ans[g] = v; save(); dir = 0; render(); } });
+    /* jawaban langsung dicek begitu opsi dipilih (tanpa tombol Jawab); soal yang sudah dijawab tidak dinilai ulang */
+    qRender($('#qbox', box), q, a, { mode: 'latihan', checked, onChange: v => { if (L.res[g] !== undefined) return; L.ans[g] = v; jawab(g); } });
     if (checked) {
       showFb($('#qfb', box), L.res[g], `${L.res[g] ? 'Benar.' : `Belum tepat. Jawaban yang tepat: <b>${q.opts[q.a]}</b>.`} ${q.why}`);
       const r = LAT_REL[g];
@@ -4377,6 +4314,16 @@ function mountQuiz(S) {
     if (dir && !reduced) { const c = $('.qz-card', box); try { c.animate([{ opacity: 0, transform: `translateX(${dir * 40}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); } catch (e) { /* tanpa animasi */ } }
   };
   const go = j => { if (j < 0 || j >= n || j === inf.i) return; dir = j > inf.i ? 1 : -1; inf.i = j; save(); sfx(); render(); };
+  const jawab = g => {
+    if (L.res[g] !== undefined || L.ans[g] === undefined || L.ans[g] === null) return;
+    const ok = qScore(LATIHAN[g], L.ans[g]) === 1;
+    if (!inf.startedAt) inf.startedAt = Date.now();
+    L.res[g] = ok; L.streak = ok ? (L.streak || 0) + 1 : 0; L.best = Math.max(L.best || 0, L.streak);
+    if (L.streak >= 2) comboPop(L.streak);
+    /* semua 15 soal sudah dijawab: bagian Latihan Soal ikut selesai */
+    if (latDijawab() === LATIHAN.length && !state.done['latihan-soal']) { state.done['latihan-soal'] = true; logAct('done', 'latihan-soal'); }
+    save(); sfx(ok ? 'ok' : 'no'); dir = 0; render(); updateBar();
+  };
   const finish = async () => {
     const sisa = S.ix.filter(x => L.res[x] === undefined).length;
     if (sisa && !(await tanya({ ic: 'flag', title: 'Selesaikan latihan?', body: `Masih ada ${sisa} soal yang belum dijawab dan akan dihitung salah.`, ok: 'Tetap selesai', cancel: 'Kembali menjawab' }))) return;
@@ -4394,15 +4341,6 @@ function mountQuiz(S) {
     if (e.target.closest('[data-prev]')) { go(inf.i - 1); return; }
     if (e.target.closest('[data-next]')) { go(inf.i + 1); return; }
     if (e.target.closest('[data-finish]')) { finish(); return; }
-    if (e.target.closest('[data-check]')) {
-      const g = S.ix[inf.i], ok = qScore(LATIHAN[g], L.ans[g]) === 1;
-      if (!inf.startedAt) inf.startedAt = Date.now();
-      L.res[g] = ok; L.streak = ok ? (L.streak || 0) + 1 : 0; L.best = Math.max(L.best || 0, L.streak);
-      if (L.streak >= 2) comboPop(L.streak);
-      /* semua 15 soal sudah dijawab: bagian Latihan Soal ikut selesai */
-      if (latDijawab() === LATIHAN.length && !state.done['latihan-soal']) { state.done['latihan-soal'] = true; logAct('done', 'latihan-soal'); }
-      save(); sfx(ok ? 'ok' : 'no'); dir = 0; render(); updateBar();
-    }
   };
   const onKey = e => {
     if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
@@ -4475,13 +4413,13 @@ function countUp() {
 function evalTxt() {
   const ev = evScore();
   if (ev !== null) return [ev >= KKM ? 'Lulus' : 'Belum lulus', `Nilai ${ev}`];
-  return gateOk() ? ['Siap', 'Syarat sudah terpenuhi'] : ['Terkunci', 'Penuhi 3 syarat dulu'];
+  return gateOk() ? ['Siap', 'Syarat sudah terpenuhi'] : ['Terkunci', 'Penuhi 2 syarat dulu'];
 }
 const ACT_TXT = {
   open: e => [icon('book'), `Membuka ${BAGIAN[e.id] ? BAGIAN[e.id].title : ''}`, '#/bagian/' + e.id],
   done: e => [icon('check'), `Menyelesaikan ${BAGIAN[e.id] ? BAGIAN[e.id].title : ''}`, '#/bagian/' + e.id],
   lat: e => [icon('pen'), `Menyelesaikan ${setOf(e.id) ? setOf(e.id).title : 'latihan'} · ${e.b}/${e.n} benar`, `#/latihan/${e.id}/hasil`],
-  akt: e => [icon('grid'), `Menyelesaikan Aktivitas ${AKT_INFO[e.id] ? AKT_INFO[e.id][0] + ' · ' + AKT_INFO[e.id][2] : ''} · skor ${e.s}`, '#/bagian/aktivitas-interaktif'],
+  akt: e => [icon('grid'), `Menyelesaikan aktivitas interaktif (versi lama) · skor ${e.s}`, '#/latihan'],
   ev: e => [icon('flag'), `Mengerjakan evaluasi akhir · nilai ${e.s} (${e.s >= KKM ? 'lulus' : 'belum lulus'})`, '#/bagian/evaluasi-akhir'],
 };
 function activityList(max = 6) {
@@ -4519,7 +4457,6 @@ const BADGE_PROG = {
   rajin: () => [Math.min(latBenar(), LAT_MIN), LAT_MIN],
   jitu: () => [latBenar(), LATIHAN.length],
   combo: () => [Math.min((state.lat && state.lat.best) || 0, 5), 5],
-  akt: () => [AKT_KEYS.filter(k => state.akt && state.akt[k] && state.akt[k].done).length, 3],
   lulus: () => [Math.min(evScore() || 0, KKM), KKM],
   seratus: () => [evScore() || 0, 100],
   masukan: () => [state.feedback ? 1 : 0, 1],
@@ -4568,12 +4505,10 @@ function viewProgres() {
       <section class="card"><div class="card-h"><h2>Materi</h2><a href="#/materi">Katalog ${icon('right')}</a></div>
         ${MATERI.filter(m => /^m\d$|intro/.test(m.id)).map(m => row(m.short === 'Pembuka' ? 'Pembuka' : `${m.short} · ${m.title}`, m.bagian.filter(id => state.done[id]).length, m.bagian.length, '#/bagian/' + (m.bagian.find(id => !state.done[id] && !locked(id)) || m.bagian[0]))).join('')}</section>
       <section class="card"><div class="card-h"><h2>Latihan</h2><a href="#/latihan">Buka latihan ${icon('right')}</a></div>
-        ${LAT_SETS.map(S => { const st = setStat(S); return row(S.title, st.benar, st.n, st.status === 'done' ? `#/latihan/${S.id}/hasil` : `#/latihan/${S.id}`, `${STATUS_TXT[st.status]}${st.tries ? ` · ${st.tries}× dikerjakan` : ''}`); }).join('')}
-        ${AKT_KEYS.map(k => { const st = aktStat(k), max = AKT_INFO[k][4]; return row(`Aktivitas ${AKT_INFO[k][0]} · ${AKT_INFO[k][2]}`, st.status === 'done' ? st.score : 0, max, '#/bagian/aktivitas-interaktif', STATUS_TXT[st.status]); }).join('')}</section>
+        ${LAT_SETS.map(S => { const st = setStat(S); return row(S.title, st.benar, st.n, st.status === 'done' ? `#/latihan/${S.id}/hasil` : `#/latihan/${S.id}`, `${STATUS_TXT[st.status]}${st.tries ? ` · ${st.tries}× dikerjakan` : ''}`); }).join('')}</section>
       <section class="card"><div class="card-h"><h2>Evaluasi</h2><a href="#/bagian/awal-evaluasi">Cek syarat ${icon('right')}</a></div>
         ${row('Materi selesai', MATERI_BAGIAN.filter(id => state.done[id]).length, MATERI_BAGIAN.length, '#/materi')}
         ${row(`Latihan benar (minimal ${LAT_MIN})`, Math.min(latSkor(), LATIHAN.length), LATIHAN.length, '#/latihan')}
-        ${row('Aktivitas interaktif', AKT_KEYS.filter(k => aktStat(k).status === 'done').length, 3, '#/bagian/aktivitas-interaktif')}
         <p class="pg-ev"><span class="ex-st ${evalPassed() ? 'done' : evScore() !== null ? 'go' : 'new'}">${ev[0]}</span> ${ev[1]}</p>
         <div class="cert-cta mini">${icon(evalPassed() ? 'award' : 'lock')}<div><b>Sertifikat</b><p class="muted">${evalPassed() ? 'Siap dicetak.' : `Terbuka setelah lulus evaluasi (nilai ≥ ${KKM}).`}</p></div>${evalPassed() ? `<a class="btn btn-gold btn-sm" href="#/sertifikat">Lihat ${icon('right')}</a>` : ''}</div></section>
       <details class="card xp-fold"><summary class="card-h"><h2>Asal XP</h2><small class="muted">rincian poin</small></summary>
@@ -4798,19 +4733,86 @@ function homeCards() {
     const d = m.bagian.filter(id => state.done[id]).length, n = m.bagian.length;
     const nx = m.bagian.find(id => !state.done[id]), lk = nx ? locked(nx) : false;
     const label = d === n ? `Materi ${+m.no} · semua bagian selesai` : `Materi ${+m.no} · ${d}/${n} bagian selesai`;
-    const cta = d === n ? `<a class="gbtn y sm" href="#/bagian/${m.bagian[0]}">Ulas lagi ${icon('right')}</a>`
+    const nUl = ulasanOf(m.id).length;
+    const cta = d === n ? `<div class="gc-ctas"><button type="button" class="gbtn y sm" data-ulasan="${m.id}">${icon('chat')} ${nUl ? 'Lihat ulasan' : 'Tulis ulasan'}</button><a class="gbtn w sm" href="#/bagian/${m.bagian[0]}">Ulas lagi ${icon('right')}</a></div>`
       : lk ? `<span class="gc-lock">${icon('lock')} Selesaikan bagian sebelumnya dulu</span>`
       : `<a class="gbtn y sm" href="#/bagian/${nx}">${d ? 'Lanjut belajar' : 'Mulai materi'} ${icon('right')}</a>`;
     return `<article class="gcard" data-m="${m.id}" tabindex="-1">
       <div class="gc-art">${ART[m.id]}</div>
       <div class="gc-body"><small class="gc-k">${label}</small><h3>${m.title}</h3>
-        <p class="gc-next">${d === n ? 'Selesai semua. Tinggal ulas kalau perlu.' : `Berikutnya: <b>${BAGIAN[nx].title}</b>`}</p>
+        <p class="gc-next">${d === n ? (nUl ? `Selesai semua. Kamu sudah menulis <b>${nUl} ulasan</b>.` : 'Selesai semua. Bagikan ulasanmu tentang materi ini.') : `Berikutnya: <b>${BAGIAN[nx].title}</b>`}</p>
         <span class="gc-bar"><i style="width:${d / n * 100}%"></i></span>
         ${cta}</div>
     </article>`;
   }).join('');
 }
 const namaUser = () => ((state.game && state.game.nama) || '').trim();
+
+/* ---------- Ulasan per materi (revisi ahli media) ----------
+   Ditulis setelah semua bagian materi selesai. Disimpan di browser (state.ulasan), karena web ini statis tanpa server:
+   pengguna hanya melihat ulasannya sendiri, ditambah contoh ulasan yang ditandai jelas sebagai contoh. */
+const ULASAN_CONTOH = {
+  m1: ['Penjelasan bagian-bagian email jelas, aktivitas seret kartunya membantu mengingat urutannya.'],
+  m2: ['Contoh email lamarannya mudah ditiru. Bagian nama file lampiran ternyata penting juga.'],
+  m3: ['Animasi CC dan BCC bikin langsung paham bedanya.'],
+};
+const ulasanOf = id => ((state.ulasan || {})[id] || []);
+const tglUlasan = t => new Date(t).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+function bukaUlasan(id, back) {
+  const m = MATERI.find(x => x.id === id);
+  if (!m || !m.bagian.every(b => state.done[b])) { toast('Ulasan bisa ditulis setelah semua bagian materi ini selesai.'); return; }
+  const wrap = document.createElement('div');
+  wrap.className = 'exm-confirm dlg';
+  let berubah = false;
+  const daftar = () => {
+    const milik = ulasanOf(id).map((u, k) => [u, k]).reverse();
+    return milik.map(([u, k]) => `<li class="ul-item"><div class="ul-meta"><b>${esc(u.nama || 'Kamu')}</b><small>${tglUlasan(u.at)}</small><button type="button" class="ul-del" data-del="${k}" aria-label="Hapus ulasan ini">Hapus</button></div><p>${esc(u.teks)}</p></li>`).join('')
+      + (ULASAN_CONTOH[id] || []).map(t => `<li class="ul-item contoh"><div class="ul-meta"><b>Contoh ulasan</b></div><p>${esc(t)}</p></li>`).join('');
+  };
+  wrap.innerHTML = `<div class="exm-cbox ul-box" role="dialog" aria-modal="true" aria-labelledby="ulT">
+      <span class="exm-cic">${icon('chat')}</span><b id="ulT">Ulasan ${m.short}</b><p>${m.title}</p>
+      <form class="ul-form" novalidate>
+        <label for="ulIn">Tulis ulasanmu</label>
+        <textarea id="ulIn" rows="3" maxlength="300" placeholder="Apa yang paling membantu dari materi ini? Apa yang masih membingungkan?"></textarea>
+        <small class="ul-msg" id="ulMsg" aria-live="polite">Maksimal 300 karakter. Ulasan tersimpan di browser ini.</small>
+        <div class="row-btns"><button type="button" class="btn btn-outline" data-no>Tutup</button><button type="submit" class="btn btn-primary">${icon('send')} Kirim ulasan</button></div>
+      </form>
+      <ul class="ul-list" id="ulList">${daftar()}</ul></div>`;
+  const prev = back || document.activeElement;
+  const tutup = () => {
+    document.removeEventListener('keydown', onKey, true);
+    if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    /* kartu Beranda ikut diperbarui (jumlah ulasan) */
+    if (berubah && document.body.classList.contains('is-home')) route();
+    else if (prev && prev.isConnected) prev.focus();
+  };
+  const onKey = e => {
+    if (e.key === 'Escape') { e.preventDefault(); tutup(); return; }
+    if (e.key !== 'Tab') return;
+    const f = $$('button, textarea', wrap), k = f.indexOf(document.activeElement);
+    e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  };
+  wrap.addEventListener('click', e => {
+    if (e.target === wrap || e.target.closest('[data-no]')) { tutup(); return; }
+    const del = e.target.closest('[data-del]');
+    if (del) {
+      state.ulasan[id] = ulasanOf(id).filter((_, k) => k !== +del.dataset.del); berubah = true; save();
+      $('#ulList', wrap).innerHTML = daftar(); $('#ulMsg', wrap).textContent = 'Ulasan dihapus.'; $('#ulIn', wrap).focus();
+    }
+  });
+  $('form', wrap).onsubmit = e => {
+    e.preventDefault();
+    const inp = $('#ulIn', wrap), teks = inp.value.trim().replace(/\s+/g, ' ');
+    if (teks.length < 5) { $('#ulMsg', wrap).textContent = 'Tulis ulasanmu dulu, minimal 5 huruf.'; inp.focus(); return; }
+    state.ulasan = state.ulasan || {};
+    state.ulasan[id] = ulasanOf(id).concat([{ nama: namaUser(), teks, at: Date.now() }]);
+    berubah = true; save(); sfx('ok'); inp.value = '';
+    $('#ulList', wrap).innerHTML = daftar(); $('#ulMsg', wrap).textContent = 'Makasih, ulasanmu sudah tersimpan.';
+  };
+  document.addEventListener('keydown', onKey, true);
+  document.body.appendChild(wrap);
+  $('#ulIn', wrap).focus();
+}
 /* sapaan sesuai jam di perangkat pengguna */
 const sapaan = (h = new Date().getHours()) => h >= 4 && h < 11 ? 'Selamat pagi' : h >= 11 && h < 15 ? 'Selamat siang' : h >= 15 && h < 18 ? 'Selamat sore' : 'Selamat malam';
 let editNama = false;
@@ -4869,6 +4871,7 @@ function mountHome() {
   paint();
   stack.addEventListener('click', e => { if (swiped) { swiped = false; e.preventDefault(); return; } const c = e.target.closest('.gcard'); if (c && c.dataset.pos !== '0' && !e.target.closest('a')) { e.preventDefault(); go(cards.indexOf(c)); } });
   dots.onclick = e => { const b = e.target.closest('[data-dot]'); if (b) go(+b.dataset.dot); };
+  stack.addEventListener('click', e => { const u = e.target.closest('[data-ulasan]'); if (u && u.closest('.gcard').dataset.pos === '0') { sfx(); bukaUlasan(u.dataset.ulasan, u); } });
   /* geser kartu dengan jari atau mouse */
   let x0 = null, swiped = false;
   stack.addEventListener('pointerdown', e => { swiped = false; if (!e.target.closest('a')) x0 = e.clientX; });
@@ -4882,9 +4885,9 @@ function mountHome() {
 const FAQ = [
   ['Apa itu Smart Emailing?', 'Pelatihan singkat berbasis multimedia untuk membantu fresh graduate menulis email lamaran kerja yang rapi, sopan, dan sesuai etika komunikasi di dunia kerja.'],
   ['Untuk siapa pelatihan ini?', 'Untuk fresh graduate yang sedang bersiap melamar kerja.'],
-  ['Materinya apa saja?', `Ada tiga materi: dasar komunikasi lewat email, menulis email lamaran kerja, dan etika berkirim email. Setelah itu ada ${LATIHAN.length} soal latihan, 3 aktivitas interaktif, dan evaluasi akhir.`],
+  ['Materinya apa saja?', `Ada tiga materi: dasar komunikasi lewat email, menulis email lamaran kerja, dan etika berkirim email. Setelah itu ada ${LATIHAN.length} soal latihan pilihan ganda dan evaluasi akhir.`],
   ['Harus belajar berurutan?', 'Ya. Setiap bagian baru terbuka setelah bagian sebelumnya selesai: semua kartu materinya sudah dibaca dan aktivitasnya sudah dikerjakan. Latihan terbuka setelah semua materi selesai.'],
-  ['Apa syarat untuk mengerjakan evaluasi?', `Tiga hal: semua bagian materi selesai, latihan pilihan ganda minimal ${LAT_MIN} dari ${LATIHAN.length} benar, dan ketiga aktivitas interaktif sudah dikerjakan. Statusnya bisa dicek di halaman Awal Evaluasi.`],
+  ['Apa syarat untuk mengerjakan evaluasi?', `Dua hal: semua bagian materi selesai, dan latihan pilihan ganda minimal ${LAT_MIN} dari ${LATIHAN.length} benar. Statusnya bisa dicek di halaman Awal Evaluasi.`],
   ['Bagaimana evaluasi dinilai?', `Evaluasi berisi ${EVALUASI.length} soal tanpa tanda benar atau salah. Jawaban dikunci setelah disimpan, dan nilai muncul di akhir. Batas lulusnya ${KKM}. Kalau belum lulus, kamu bisa mempelajari ulang materinya atau langsung mencoba lagi.`],
   ['Progresku tersimpan di mana?', 'Di browser yang kamu pakai, tanpa akun. Jawaban dan nilaimu tetap ada walau halaman ditutup. Kalau data browser dihapus, progres mulai dari awal. Kalau dibuka lewat LMS (paket SCORM), status dan nilai juga tercatat di LMS.'],
 ];
@@ -4929,7 +4932,7 @@ function viewPetunjuk() {
     ['home', 'Mulai dari Beranda', 'Isi namamu, lalu tekan Mulai belajar. Berikutnya, Lanjut belajar membawamu ke bagian terakhir.', '#/'],
     ['materi', 'Baca kartu materinya', 'Setiap bagian dipecah jadi kartu pendek. Pindah kartu pakai tombol Berikutnya.', '#/materi'],
     ['latihan', 'Kerjakan aktivitasnya', 'Tombol Lanjut di bawah baru menyala setelah semua kartu dibaca dan aktivitas selesai.', resumeHref()],
-    ['evaluasi', 'Latihan, lalu evaluasi', `${LATIHAN.length} soal latihan dan 3 aktivitas jadi syarat evaluasi. Lulus kalau nilai minimal ${KKM}.`, '#/bagian/awal-evaluasi'],
+    ['evaluasi', 'Latihan, lalu evaluasi', `${LATIHAN.length} soal latihan jadi syarat evaluasi. Lulus kalau nilai minimal ${KKM}.`, '#/bagian/awal-evaluasi'],
   ];
   const kode = [
     ['normal', 'Normal', 'Tampilan awal tombol sebelum disentuh.'],
@@ -4991,7 +4994,6 @@ const PETA_TOPIK = {
     [['Bahasa formal', 'dan sopan'], 'bahasa-formal', 'Pilihan kata yang formal tanpa terdengar kaku.']],
 };
 const PETA_UJI = [['Latihan soal', 'latihan-soal', 'Soal latihan dari ketiga materi, target minimal 70% benar.'],
-  ['Aktivitas interaktif', 'aktivitas-interaktif', 'Tiga aktivitas interaktif, syarat sebelum evaluasi.'],
   ['Evaluasi akhir', 'evaluasi-akhir', `Empat soal akhir dengan nilai minimal ${KKM}.`],
   ['Sertifikat', 'penutup', 'Sertifikat dan rangkuman terbuka setelah kamu lulus evaluasi.']];
 const PETA_ST = { done: 'Selesai', next: 'Berikutnya', open: 'Terbuka', lock: 'Terkunci' };
@@ -5338,7 +5340,7 @@ function pageEnter(t) {
     later(() => an.cancel(), T_DUR[t] + 300);
   } catch (e) { app.getAnimations && app.getAnimations().forEach(a => a.cancel()); }
 }
-const NAV_OF = id => (['latihan-soal', 'aktivitas-interaktif'].includes(id) ? 'latihan' : ['awal-evaluasi', 'evaluasi-akhir', 'penutup'].includes(id) ? 'evaluasi' : 'materi');
+const NAV_OF = id => (id === 'latihan-soal' ? 'latihan' : ['awal-evaluasi', 'evaluasi-akhir', 'penutup'].includes(id) ? 'evaluasi' : 'materi');
 async function route() {
   const token = ++routeToken;
   cleanups.forEach(fn => fn()); cleanups = [];
@@ -5346,6 +5348,8 @@ async function route() {
   let [page = '', arg] = location.hash.replace(/^#\/?/, '').split('/');
   if (page === 'scene') page = 'bagian';
   if (arg && ID_LAMA[arg]) arg = ID_LAMA[arg];
+  /* aktivitas interaktif sudah dihapus (revisi ahli media): tautan lama diarahkan ke Latihan */
+  if (page === 'bagian' && arg === 'aktivitas-interaktif') { location.replace('#/latihan'); return; }
   const isBagian = page === 'bagian' && BAGIAN[arg];
   if (page) editNama = false;
   if (!namaUser() && (isBagian || ['latihan', 'sertifikat'].includes(page))) { toast('Isi namamu dulu di Beranda, ya.'); location.replace('#/'); return; }
@@ -5418,7 +5422,7 @@ function updateBar() {
   const bl = $('#badgeLat'); bl.textContent = belum > 0 ? belum : ''; bl.classList.toggle('on', belum > 0); bl.title = belum > 0 ? `${belum} soal latihan belum dikerjakan` : '';
   const be = $('#badgeEv'); be.className = 'tbadge ' + (evalPassed() ? 'on ok' : !gateOk() ? 'on lock' : '');
   be.innerHTML = evalPassed() ? icon('check') : !gateOk() ? icon('lock') : '';
-  be.title = evalPassed() ? 'Evaluasi sudah lulus' : !gateOk() ? 'Terbuka setelah tiga syarat di Awal Evaluasi terpenuhi' : '';
+  be.title = evalPassed() ? 'Evaluasi sudah lulus' : !gateOk() ? 'Terbuka setelah dua syarat di Awal Evaluasi terpenuhi' : '';
   if (!$('#progPop').hidden) renderPop();
 }
 function renderPop() {
@@ -5428,7 +5432,6 @@ function renderPop() {
     <a class="pp-lv" href="#/progres">${levelCard('mini')}<span class="pp-bdg">${BADGES.map(b => `<i class="${b.ok() ? 'on' : ''}" title="${b.t}">${icon(b.ok() ? b.ic : 'lock')}</i>`).join('')}</span></a>
     ${MATERI.map(m => { const d = m.bagian.filter(id => state.done[id]).length; return `<div class="pp-row"><span>${m.short}</span><span class="bar"><i style="width:${d / m.bagian.length * 100}%"></i></span><b>${d}/${m.bagian.length}</b></div>`; }).join('')}
     <div class="pp-sub"><span>${icon('pen')} Latihan</span><b>${latOk}/${LATIHAN.length} benar</b></div>
-    <div class="pp-sub"><span>${icon('grid')} Aktivitas interaktif</span><b>${AKT_KEYS.filter(k => state.akt && state.akt[k] && state.akt[k].done).length}/3 selesai</b></div>
     <div class="pp-sub"><span>${icon('flag')} Evaluasi</span><b>${ev !== null ? 'Nilai ' + ev : gateOk() ? 'Siap dikerjakan' : 'Terkunci'}</b></div>
     <a class="btn btn-primary btn-sm" href="${doneCount() ? resumeHref() : '#/bagian/pengantar'}">${doneCount() ? 'Lanjutkan belajar' : 'Mulai belajar'} ${icon('right')}</a>`;
 }

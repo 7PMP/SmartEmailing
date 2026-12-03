@@ -509,7 +509,7 @@ code, .code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size:
 /* Bagian */
 .cc-wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: .9rem; align-items: center; }
 .cc-diagram { background: var(--card); border-radius: var(--r-sm); padding: .6rem; display: grid; justify-items: center; gap: .5rem; border: 1px solid var(--line); }
-.cc-diagram svg { width: 100%; }
+.cc-diagram > svg { width: 100%; } /* hanya diagram; ikon di tombol Putar animasi tetap ukuran ikon */
 .ln { fill: none; stroke: var(--sand); stroke-width: 3; stroke-dasharray: 6 8; }
 .node circle { fill: var(--maroon); }
 .node rect { fill: #fff; stroke: var(--maroon); stroke-width: 2; }
@@ -1723,6 +1723,7 @@ body.focus-mode { --sbw: 0px; }
 .sb-nav a.active .sb-count { background: rgba(92, 21, 34, .1); color: var(--maroon); }
 .sb .tbadge { margin-left: auto; }
 .sb-grp { border-top: 1px solid rgba(251, 245, 236, .08); padding-top: .3rem; margin-top: .3rem; }
+.sb-nav > .sb-grp:first-child { border-top: 0; padding-top: 0; margin-top: 0; border-bottom: 1px solid rgba(251, 245, 236, .08); padding-bottom: .3rem; margin-bottom: .3rem; }
 .sb-gh { color: rgba(251, 245, 236, .62); }
 .sb-grp.has-active .sb-gh, .sb-grp.open .sb-gh { color: rgba(251, 245, 236, .9); }
 .sb-chev { margin-left: auto; display: grid; transition: transform .3s var(--ease); }
@@ -2093,6 +2094,8 @@ body.focus-mode .evx-nav { display: none; }
   .rute { height: 230px; }
   .pos-l small { display: none; }
   .pos-l b { font-size: .75rem; white-space: normal; max-width: 4.6rem; }
+  /* label level tidak tertimpa garis rute di layar sempit */
+  .pos-l { position: relative; z-index: 1; } .pos-l b { background: rgba(59, 17, 25, .82); padding: .05rem .3rem; border-radius: var(--r-xs); }
   .perangko { width: 2.4rem; height: 2.8rem; }
 }
 @media (prefers-reduced-motion: reduce) { .rute-fg, .pesawat, .exm-seg i.cur, .cp-step, .exm-rules li { animation: none; } }
@@ -2558,3 +2561,30 @@ body.beku .toast { bottom: calc(24px + var(--ver-h)); }
 body.beku .unlock { bottom: calc(24px + var(--ver-h)); }
 body.beku .hint { bottom: calc(20px + var(--ver-h)); }
 @media print { .ver-strip { display: none; } }
+
+/* ===================== REVISI AHLI MEDIA: ULASAN MATERI ===================== */
+.gc-ctas { display: flex; flex-wrap: wrap; gap: .5rem; }
+.gc-body .gc-ctas .gbtn { justify-self: auto; }
+.ul-box { width: min(480px, 100%); max-height: calc(100dvh - 2rem); overflow-y: auto; }
+.ul-form { width: 100%; display: grid; gap: .35rem; text-align: left; margin-top: .3rem; }
+.ul-form label { font-weight: 700; font-size: .88rem; color: var(--maroon-2); }
+.ul-form textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: .92rem; padding: .6rem .7rem; border: 1.5px solid var(--line); border-radius: var(--r-sm); background: var(--paper); color: var(--ink); resize: vertical; }
+.ul-form textarea:focus-visible { outline: 3px solid var(--gold-s); border-color: var(--maroon); }
+.ul-msg { color: var(--muted); font-size: .8rem; }
+.ul-form .row-btns { justify-content: flex-end; }
+.ul-list { list-style: none; margin: .6rem 0 0; padding: 0; width: 100%; display: grid; gap: .5rem; text-align: left; }
+.ul-item { padding: .6rem .75rem; border-radius: var(--r-sm); background: var(--paper); border: 1px solid var(--line); }
+.ul-item p { margin: .25rem 0 0; font-size: .88rem; color: var(--ink); }
+.ul-item.contoh { background: transparent; border-style: dashed; }
+.ul-item.contoh b { color: var(--muted); font-weight: 600; }
+.ul-meta { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.ul-meta b { font-size: .86rem; }
+.ul-meta small { color: var(--muted); font-size: .78rem; }
+.ul-del { margin-left: auto; background: none; border: 0; padding: .25rem .4rem; min-height: 24px; font: inherit; font-size: .78rem; color: var(--bad); cursor: pointer; border-radius: var(--r-xs); }
+.ul-del:hover { background: var(--bad-bg); }
+
+/* ===================== REVISI AHLI MEDIA: PROGRES ===================== */
+/* "Asal XP" yang masih terlipat tidak ikut memanjang setinggi kartu sebelahnya (sebelumnya jadi kotak kosong besar) */
+.pg-grid > .xp-fold:not([open]) { align-self: start; }
+/* aktivitas di bagian materi terkunci sampai kartu materi dibaca */
+.act-lock { margin: 0; }
