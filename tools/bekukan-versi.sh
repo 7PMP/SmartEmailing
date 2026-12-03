@@ -82,4 +82,4 @@ git add -- "versi/$SLUG"
 git commit -q -m "Bekukan versi $SLUG (dari commit $SRC)"
 git push -q origin main
 git push -q -f origin "refs/tags/$SLUG"
-echo "Terunggah. Tag '$SLUG' menunjuk ke commit $SRC. Versi beku terbuka di https://syahladfa.github.io/SmartEmailing/versi/$SLUG/ dalam 1–2 menit."
+echo "Terunggah. Tag '$SLUG' menunjuk ke commit $SRC. Versi beku terbuka di https://7pmp.github.io/SmartEmailing/versi/$SLUG/ dalam 1–2 menit."

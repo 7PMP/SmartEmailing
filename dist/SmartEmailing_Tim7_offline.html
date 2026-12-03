@@ -2772,7 +2772,7 @@ const LOGO = `<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect wid
 const VERSI = [
   { slug: 'pertemuan-12', nama: 'Pertemuan 12', tanggal: '2026-11-24', ket: 'Produk yang dikumpulkan di kolom SPS Pertemuan 12' },
 ];
-const SITUS = 'https://syahladfa.github.io/SmartEmailing/';
+const SITUS = 'https://7pmp.github.io/SmartEmailing/';
 const VERSI_INI = VERSI.find(v => v.slug === window.SE_VERSI) || null;
 const tglID = d => new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 /* Alamat sebuah versi (slug kosong = versi terbaru). Relatif supaya jalan di subfolder dan di server lokal;
@@ -4702,7 +4702,11 @@ function openGrp(g, open, remember = true) {
   if (remember) { UI().grp = UI().grp || {}; UI().grp[g.dataset.grp] = open; save(); }
 }
 const NAV_PANDUAN = { panduan: 'petunjuk', petunjuk: 'petunjuk', tujuan: 'tujuan', peta: 'peta', glosarium: 'glosarium', faq: 'faq' };
-const drawer = open => { document.body.classList.toggle('sb-open', open); $('#burger').setAttribute('aria-expanded', String(open)); };
+/* Di layar <=860px menu samping jadi laci; saat tertutup dibuat inert supaya Tab tidak masuk ke tautan yang tak terlihat */
+const LACI = matchMedia('(max-width: 860px)');
+const sideInert = () => { const sb = $('#side'); if (sb) sb.inert = LACI.matches && !document.body.classList.contains('sb-open'); };
+const drawer = open => { document.body.classList.toggle('sb-open', open); $('#burger').setAttribute('aria-expanded', String(open)); sideInert(); if (open) { const a = $('#side a.active, #side a'); if (a) a.focus({ preventScroll: true }); } };
+LACI.addEventListener('change', sideInert);
 function sideInit() {
   $$('#side .sb-grp').forEach(g => {
     const saved = UI().grp && UI().grp[g.dataset.grp];
@@ -4712,9 +4716,10 @@ function sideInit() {
   $$('#side [data-px]').forEach(e => { e.innerHTML = pxi(e.dataset.px); });
   $$('#side [data-ic], #burger [data-ic]').forEach(e => { if (!e.innerHTML) e.innerHTML = icon(e.dataset.ic); });
   $('#burger').onclick = () => drawer(!document.body.classList.contains('sb-open'));
+  sideInert();
   $('#sbScrim').onclick = () => drawer(false);
   $('#side').addEventListener('click', e => { if (e.target.closest('a')) drawer(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') drawer(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('sb-open')) { drawer(false); $('#burger').focus(); } });
 }
 function sideUpdate() {
   const mDone = MATERI_BAGIAN.filter(id => state.done[id]).length;

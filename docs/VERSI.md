@@ -5,8 +5,8 @@ sedangkan alamat utama terus dikembangkan sampai versi final.
 
 | Versi | Alamat | Status |
 |---|---|---|
-| Versi terbaru | https://syahladfa.github.io/SmartEmailing/ | Terus dikembangkan sampai final (9 Desember 2026) |
-| Pertemuan 12 | https://syahladfa.github.io/SmartEmailing/versi/pertemuan-12/ | Beku, 24 November 2026 |
+| Versi terbaru | https://7pmp.github.io/SmartEmailing/ | Terus dikembangkan sampai final (9 Desember 2026) |
+| Pertemuan 12 | https://7pmp.github.io/SmartEmailing/versi/pertemuan-12/ | Beku, 24 November 2026 |
 
 Rencana tahap berikutnya: **After Konsultasi Ahli Media** (misalnya slug `ahli-media`) dan **Final** (slug `final`, 9 Desember 2026).
 
@@ -34,7 +34,7 @@ Rencana tahap berikutnya: **After Konsultasi Ahli Media** (misalnya slug `ahli-m
 4. Jalankan tes: `node tools/tes-versi.mjs ahli-media`. Hasilnya harus "Semua tes lulus".
 5. Bekukan: `./tools/bekukan-versi.sh ahli-media`.
    Skrip ini menyalin situs ke `versi/ahli-media/`, membuat tag git `ahli-media`, lalu commit dan unggah.
-6. Tunggu 1–2 menit, lalu buka `https://syahladfa.github.io/SmartEmailing/versi/ahli-media/` dan alamat utama untuk memastikan keduanya jalan.
+6. Tunggu 1–2 menit, lalu buka `https://7pmp.github.io/SmartEmailing/versi/ahli-media/` dan alamat utama untuk memastikan keduanya jalan.
 7. Tambahkan alamat baru ke tabel di README dan di dokumen ini.
 
 Folder versi yang sudah ada tidak akan ditimpa. Kalau memang perlu membekukan ulang, pakai `--timpa`:

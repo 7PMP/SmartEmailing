@@ -177,12 +177,31 @@ for (const r of ['#/', '#/materi', '#/latihan', '#/latihan/m2', '#/latihan/m1/ha
   if (!h) console.log('  halaman kosong: ' + r);
 }
 ok('Regresi: 21 halaman terbuka tanpa error JS', errs.length === e9, errs.slice(e9).join(' | '));
+await size(390, 844);
+const e10 = errs.length; let lebar = [];
+for (const r of ['#/', '#/materi', '#/latihan', '#/latihan/m1', '#/bagian/susunan-email', '#/bagian/cc-bcc-waktu', '#/bagian/awal-evaluasi', '#/bagian/penutup', '#/progres', '#/peta', '#/glosarium', '#/tentang', '#/pengaturan', '#/sertifikat']) {
+  await pindah(r);
+  if (await ev(`document.documentElement.scrollWidth > innerWidth + 1`)) lebar.push(r);
+}
+ok('Regresi HP: 14 halaman tanpa error JS dan tanpa geser samping', errs.length === e10 && !lebar.length, errs.slice(e10).join(' | ') + ' ' + lebar.join(','));
+await size(1280, 860);
 await ev(`document.querySelector('#progBtn').click()`); await W(300);
 ok('Regresi: popup progres tanpa baris aktivitas interaktif', await ev(`!/Aktivitas interaktif/.test(document.querySelector('#progPop').textContent) && /15 bagian/.test(document.querySelector('#progPop').textContent)`));
 
 await pindah('#/pengaturan');
 await klik('#setReset'); await W(300); await klik('.dlg [data-yes]'); await W(1200);
 ok('Regresi: reset progres tetap jalan (nama tersimpan, progres dan ulasan kosong)', await ev(`doneCount() === 0 && namaUser() === 'Salsa Rahma' && !state.ulasan && !state.lat`));
+
+// Laci menu di HP: tertutup tidak bisa difokus, terbuka bisa
+await size(390, 844); await buka('#/materi');
+ok('Laci HP tertutup: menu inert', await ev(`document.querySelector('#side').inert === true`));
+await klik('#burger'); await W(400);
+ok('Laci HP terbuka: menu bisa difokus', await ev(`document.querySelector('#side').inert === false && document.querySelector('#side').contains(document.activeElement)`));
+await ev(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`); await W(300);
+ok('Esc menutup laci dan fokus kembali ke tombol menu', await ev(`!document.body.classList.contains('sb-open') && document.activeElement.id === 'burger' && document.querySelector('#side').inert`));
+await size(1280, 860); await buka('#/materi');
+ok('Desktop: menu samping tidak inert', await ev(`document.querySelector('#side').inert === false`));
+ok('Alamat situs memakai akun 7PMP', await ev(`SITUS === 'https://7pmp.github.io/SmartEmailing/'`));
 
 console.log(`\n${lulus} lulus, ${gagal} gagal`);
 selesai(gagal ? 1 : 0);
