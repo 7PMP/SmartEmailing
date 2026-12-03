@@ -29,7 +29,7 @@ Banyak lamaran kerja tidak dibalas bukan karena pelamarnya kurang mampu, tapi ka
 |---|---|
 | **Sasaran** | Fresh graduate yang sedang bersiap melamar kerja |
 | **Tujuan** | Peserta mampu merancang email lamaran kerja yang efektif, sesuai susunan dan etika komunikasi profesional |
-| **Isi** | 3 materi · 10 bagian materi · 15 soal latihan · 3 aktivitas interaktif · 4 soal evaluasi akhir · rangkuman dan sertifikat |
+| **Isi** | 3 materi · 10 bagian materi · 15 soal latihan pilihan ganda · 4 soal evaluasi akhir · rangkuman, ulasan materi, dan sertifikat |
 | **Akses** | Online, offline (satu file HTML), atau di LMS (SCORM 1.2) tanpa internet dan tanpa akun |
 
 ## Alur belajar
@@ -39,8 +39,8 @@ Mulai → Pengantar
       → Materi 1: Dasar Komunikasi lewat Email      
       → Materi 2: Menulis Email Lamaran Kerja       
       → Materi 3: Etika Berkirim Email              
-      → Latihan Soal (15 PG) · Aktivitas Interaktif
-      → Awal Evaluasi: materi selesai + latihan ≥ 70% + semua aktivitas selesai?
+      → Latihan Soal (15 PG, 3 latihan materi)
+      → Awal Evaluasi: materi selesai + latihan ≥ 70%?
       → Evaluasi Akhir → Nilai ≥ 75? → Ya: Penutup
                                        → Tidak: Pelajari Ulang materi atau Coba Evaluasi Lagi
 ```
@@ -49,11 +49,11 @@ Mulai → Pengantar
 ## Isi di dalam web
 
 ### Menu samping, tombol kanan atas, dan halaman Lainnya
-Semua halaman punya menu samping berwarna marun dengan **ikon piksel buatan sendiri**: Beranda, Katalog, Materi, Latihan, Evaluasi, lalu grup **Panduan** (Petunjuk, Tujuan belajar, Peta konsep, Glosarium) dan **Lainnya** (Progres belajar, Tentang & tim) yang bisa dibuka-tutup. Menu bisa diciutkan jadi ikon saja, dan di HP jadi laci yang dibuka dengan tombol ☰.
+Semua halaman punya menu samping berwarna marun dengan **ikon piksel buatan sendiri**. Paling atas grup **Panduan** (Petunjuk, Tujuan belajar, Peta konsep, Glosarium), supaya mudah dibuka saat butuh bantuan, lalu Beranda, Katalog, Materi, Latihan, Evaluasi, dan grup **Lainnya** (Progres belajar, Tentang & tim). Kedua grup bisa dibuka-tutup. Menu bisa diciutkan jadi ikon saja, dan di HP jadi laci yang dibuka dengan tombol ☰.
 
 Di kanan atas ada tombol efek suara, lingkaran **progres** (klik untuk ringkasan), dan ikon gerigi **Pengaturan**. Ikon **?** kecil di pojok kanan bawah membuka halaman **FAQ**.
 
-- **Progres belajar** (`#/progres`): rute pos berisi 5 perangko level dengan pesawat kertas di posisimu, tugas minggu ini, koleksi 11 segel lilin (segel yang sudah didapat dan 3 target berikutnya tampil, sisanya dilipat; klik untuk melihat syarat dan progresnya), asal XP, dan sertifikat. Semua dihitung dari data asli.
+- **Progres belajar** (`#/progres`): rute pos berisi 5 perangko level dengan pesawat kertas di posisimu, tugas minggu ini, koleksi 10 segel lilin (segel yang sudah didapat dan 3 target berikutnya tampil, sisanya dilipat; klik untuk melihat syarat dan progresnya), asal XP, dan sertifikat. Semua dihitung dari data asli.
 - **Pengaturan** (`#/pengaturan`, ikon gerigi di kanan atas): efek suara, menu ringkas, kurangi animasi, dan satu-satunya tombol **Reset progres**. Sebelum direset muncul dialog konfirmasi (bisa dibatalkan dengan *Batal*, *Esc*, atau klik di luar dialog). Bagian selesai, jawaban, nilai, XP, lencana, dan riwayat belajar kembali ke awal; nama dan pengaturan tampilan tetap disimpan. Kalau browser menolak menyimpan (misalnya mode privat), progres tidak diubah dan muncul pesan gagal.
 - **FAQ** (`#/faq`, ikon ? di kanan bawah): tanya-jawab per kategori.
 - **Tentang & tim** (`#/tentang`): judul proyek, angka isi pelatihan, **tim pengembang** (4 anggota dengan bingkai foto), **versi produk**, tujuan umum, format interaksi, metode, dan teknologi.
@@ -76,11 +76,14 @@ Setelah itu Beranda menampilkan sapaan sesuai jam perangkat (**Selamat pagi/sian
 Setiap bagian ditampilkan seperti email masuk, dengan progress bar posisi belajar di bagian atas. Isi setiap halaman belajar:
 - **Tujuan** bagian tersebut dalam bentuk catatan tempel
 - **Materi** yang dibaca per kartu (Bagian 1, 2, …)
-- **Aktivitas**. Tombol *Lanjut* baru aktif setelah aktivitasnya selesai.
+- **Aktivitas**, yang terkunci sampai semua kartu materi di atasnya dibuka. Setelah kartu terakhir, tombol **Kerjakan aktivitas** membawa ke aktivitasnya. Kuncinya dicek di logika halaman dan tersimpan di progres, jadi tetap berlaku setelah reload. Pengecualian: bagian *Kesalahan yang Sering Terjadi* sengaja membuka penjelasannya setelah aktivitas, supaya jawabannya tidak bocor.
+- Tombol *Lanjut* baru aktif setelah kartu dibaca dan aktivitasnya selesai.
 
-![Halaman bagian 4](docs/screenshots/03-bagian.png)
+| Halaman bagian | Aktivitas terkunci sampai kartu materi dibuka |
+|---|---|
+| ![Halaman bagian](docs/screenshots/03-bagian.png) | ![Aktivitas terkunci](docs/screenshots/29-aktivitas-terkunci.png) |
 
-### 3. Aktivitas interaktif
+### 3. Aktivitas di setiap bagian
 Setiap bagian memakai jenis aktivitas yang berbeda, dan semua jawaban tersimpan otomatis.
 
 | Seret & letakkan | Temukan kesalahan |
@@ -102,9 +105,9 @@ Setiap bagian memakai jenis aktivitas yang berbeda, dan semua jawaban tersimpan 
 | Bahasa yang Formal dan Sopan | Pilih kalimat yang tepat |
 
 ### 4. Latihan soal
-15 soal pilihan ganda dari storyboard dibagi jadi **Latihan Materi 1, 2, dan 3** (5 soal per materi). Halaman **Latihan** (`#/latihan`) menampilkan kartu setiap latihan dengan status *Belum mulai / Sedang dikerjakan / Selesai*, nilai terakhir, dan progres, ditambah kartu tiga aktivitas interaktif.
+15 soal pilihan ganda dari storyboard dibagi jadi **Latihan Materi 1, 2, dan 3** (5 soal per materi). Halaman **Latihan** (`#/latihan`) menampilkan kartu ketiga latihan dengan status *Belum mulai / Sedang dikerjakan / Selesai*, nilai terakhir, dan progres.
 
-- **Layar kuis** memakai seluruh layar: satu soal per tampilan, progress bar, navigator nomor soal (sudah dijawab, belum dijawab, sedang aktif), Sebelumnya/Berikutnya (juga tombol panah ← →), dan **Selesai**. Pembahasan langsung muncul setelah menekan **Jawab**, lengkap dengan tautan ke bagian materi terkait.
+- **Layar kuis** memakai seluruh layar: satu soal per tampilan, progress bar, navigator nomor soal (sudah dijawab, belum dijawab, sedang aktif), Sebelumnya/Berikutnya (juga tombol panah ← →), dan **Selesai**. Tidak ada tombol Jawab: begitu satu opsi diklik, jawabannya langsung dicek dan muncul **Benar** atau **Belum tepat** beserta pembahasan dan tautan ke bagian materi terkait. Jawaban langsung terkunci, jadi satu soal hanya dinilai sekali.
 - **Layar hasil:** nilai, jumlah benar/salah, persentase, waktu pengerjaan, status *Capaian terpenuhi* (≥ 70%), dan tombol Review jawaban, Ulangi, dan Daftar latihan.
 - **Review jawaban:** jawabanmu, jawaban yang tepat, dan pembahasan setiap soal dari percobaan terakhir.
 - Jawaban, nilai, riwayat percobaan, dan posisi soal tersimpan, jadi aman walau halaman di-refresh. Syarat evaluasi tetap minimal 11 dari 15 benar.
@@ -113,18 +116,15 @@ Setiap bagian memakai jenis aktivitas yang berbeda, dan semua jawaban tersimpan 
 |---|---|---|
 | ![Daftar latihan](docs/screenshots/19-daftar-latihan.png) | ![Kuis](docs/screenshots/20-kuis.png) | ![Hasil latihan](docs/screenshots/21-hasil-latihan.png) |
 
-### 5. Aktivitas interaktif
-Tiga aktivitas dalam satu layar kartu, dengan tokoh **Salsa Rahma** yang melamar posisi Content Writer. Ketiganya harus dikerjakan.
-- **A. Cocokkan istilah:** seret 5 istilah (subject line, CC, BCC, follow-up, signature) ke definisinya. 1 poin per pasangan.
-- **B. Susun email follow-up:** urutkan 5 kalimat email follow-up Salsa. 1 poin kalau urutannya benar semua.
-- **C. Perbaiki kalimat:** ketuk bagian kalimat yang tidak pantas, lalu pilih penggantinya dari 3 opsi. 1 poin per kalimat.
+### 5. Ulasan materi
+Setelah semua bagian sebuah materi selesai, kartu materi itu di Beranda menampilkan tombol **Tulis ulasan**. Peserta bisa mengetik ulasan (maksimal 300 karakter), melihat ulasan yang sudah ditulisnya, dan menghapusnya. Karena web ini statis tanpa server, ulasan disimpan di browser peserta; di bawahnya ada contoh ulasan yang ditandai jelas sebagai contoh.
 
-![Aktivitas interaktif](docs/screenshots/16-aktivitas-interaktif.png)
+![Ulasan materi](docs/screenshots/16-ulasan.png)
 
 ### 6. Awal evaluasi dan evaluasi akhir
-- **Awal Evaluasi** adalah pos pemeriksaan: panel besar "Cek syarat evaluasi" (berubah jadi "Syarat evaluasi terpenuhi") dengan cincin x/3 syarat, lalu 3 kartu syarat bernomor (materi selesai, latihan minimal **11 dari 15 benar**, 3 aktivitas interaktif) dengan progress bar dan tombol **Kerjakan** ke bagian yang kurang. Tombol **Mulai evaluasi** baru menyala setelah ketiganya terpenuhi.
+- **Awal Evaluasi** adalah pos pemeriksaan: panel besar "Cek syarat evaluasi" (berubah jadi "Syarat evaluasi terpenuhi") dengan cincin x/2 syarat, lalu 2 kartu syarat bernomor (materi selesai, latihan minimal **11 dari 15 benar**) dengan progress bar dan tombol **Kerjakan** ke bagian yang kurang. Tombol **Mulai evaluasi** baru menyala setelah keduanya terpenuhi.
 - **Evaluasi Akhir** berjalan dalam mode ujian layar penuh (menu samping disembunyikan). Sebelum soal pertama ada layar **Aturan main** berisi 4 kartu.
-- Ada **4 soal** dari interaksi di materi: seret & letakkan bagian email, pilih subject, tandai kesalahan, dan pilih kalimat formal. Setiap soal punya kotak **Cara menjawab**.
+- Ada **4 soal** dengan 4 bentuk interaksi yang berbeda dan tidak ada yang berupa pilihan ganda, jadi tidak mengulang soal maupun cara menjawab di Latihan: seret & letakkan bagian email, pasangkan bagian email lamaran dengan fungsinya, tandai kesalahan, dan urutkan langkah follow-up. Setiap soal punya kotak **Cara menjawab**.
 - Tidak ada tanda benar/salah. Tombol **Simpan jawaban** memunculkan dialog konfirmasi dulu (bisa dibatalkan dengan *Cek lagi* atau *Esc*), karena jawaban yang sudah disimpan tidak bisa diubah.
 - Layar hasil hanya menampilkan nilai dan status **Lulus** atau **Belum lulus** (batas **75**), dengan langkah berikutnya: Penutup dan Sertifikat, atau Pelajari ulang dan Coba lagi.
 
@@ -160,7 +160,7 @@ Di HP, semua halaman tampil layar penuh dan menu dibuka lewat tombol ☰. Seret 
 </p>
 
 ### 9. Materi terbuka berurutan
-Setiap bagian baru terbuka setelah bagian sebelumnya selesai, termasuk latihan soal dan aktivitas interaktif. Selesai artinya **semua kartu materinya sudah dibaca** dan **aktivitasnya sudah dikerjakan**. Kartu yang sudah dibaca diberi tanda centang, dan tombol *Lanjut* menjelaskan apa yang masih kurang. Bagian yang belum terbuka ditandai gembok di halaman Katalog.
+Setiap bagian baru terbuka setelah bagian sebelumnya selesai, termasuk latihan soal. Selesai artinya **semua kartu materinya sudah dibaca** dan **aktivitasnya sudah dikerjakan**. Kartu yang sudah dibaca diberi tanda centang, dan tombol *Lanjut* menjelaskan apa yang masih kurang. Bagian yang belum terbuka ditandai gembok di halaman Katalog.
 
 ![Bagian terkunci](docs/screenshots/15-bagian-terkunci.png)
 
@@ -169,9 +169,9 @@ Setiap bagian baru terbuka setelah bagian sebelumnya selesai, termasuk latihan s
 ![Sertifikat](docs/screenshots/14-sertifikat.png)
 | Unsur | Isinya |
 |---|---|
-| **Skor (XP)** | Pengantar 20 · setiap bagian materi 50 · setiap soal latihan benar 20 · bonus combo latihan 10 × combo terbaik · setiap aktivitas interaktif 30 · nilai evaluasi × 3 · bonus lulus 100 · penutup 30 (maksimal 1.490 XP) |
+| **Skor (XP)** | Pengantar 20 · setiap bagian materi 50 · setiap soal latihan benar 20 · bonus combo latihan 10 × combo terbaik · nilai evaluasi × 3 · bonus lulus 100 · penutup 30 (maksimal 1.400 XP) |
 | **Level** | 1 Pemula → 2 Pengirim Rapi (200) → 3 Penulis Lamaran (500) → 4 Komunikator Sopan (900) → 5 Email Profesional (1.300), ditampilkan sebagai rute pos dengan perangko |
-| **11 segel** | Langkah Pertama, Paham Dasar Email, Siap Melamar, Beretika, Capaian Terpenuhi, Latihan Sempurna, Tak Terbendung (combo 5×), Serba Bisa, Lulus Evaluasi, Nilai Sempurna, Memberi Masukan |
+| **10 segel** | Langkah Pertama, Paham Dasar Email, Siap Melamar, Beretika, Capaian Terpenuhi, Latihan Sempurna, Tak Terbendung (combo 5×), Lulus Evaluasi, Nilai Sempurna, Memberi Masukan |
 | **Mingguan** | Tugas minggu ini: 2 bagian, 1 latihan, dan belajar di 3 hari berbeda (dihitung dari riwayat aktivitas) |
 | **Reward** | Kartu "Lencana baru" dan "Naik level", konfeti saat lulus evaluasi, combo saat latihan, dan **sertifikat** bernama peserta setelah lulus evaluasi |
 
